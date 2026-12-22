@@ -1,5 +1,6 @@
 import { INSPECTORS } from './data/inspectors.js';
 import { MODULE_CONTENT } from './data/moduleContent.js';
+import { EXTRA_QUIZZES } from './data/extraQuizzes.js';
 import { state, MODULE_ROOM_MAP, ROOMS } from './state.js';
 import { buildControls } from './controls.js';
 import { renderModule } from './render.js';
@@ -16,7 +17,7 @@ function openModule(modId) {
   state.view = 'lab';
   state.moduleId = modId;
   state.showGuide = false;
-  state.quizOpen = false;
+  state.quizOpen = true;
   state.quizAnswered = null;
   state.inspector = null;
 
@@ -88,26 +89,31 @@ function toggleQuiz() {
   document.getElementById('quiz-toggle-btn').textContent = state.quizOpen ? '문항 접기' : '문항 펼치기';
 }
 
+// 단원 문항 3개 (첫 문항 + 더한 2문항)
+const quizList = () => [MODULE_CONTENT[state.moduleId].quiz, ...(EXTRA_QUIZZES[state.moduleId] || [])];
+
 function renderQuiz() {
-  const qData = MODULE_CONTENT[state.moduleId].quiz;
   document.getElementById('quiz-body').classList.toggle('hidden', !state.quizOpen);
   document.getElementById('quiz-toggle-btn').textContent = state.quizOpen ? '문항 접기' : '문항 펼치기';
-  document.getElementById('quiz-question').textContent = 'Q. ' + qData.q;
-  document.getElementById('quiz-feedback').textContent = '';
-  document.getElementById('quiz-options').innerHTML = qData.opts.map((opt, idx) => `
-        <button class="quiz-opt" id="qopt-${idx}" onclick="answerQuiz(${idx})">${idx + 1}) ${opt}</button>
-      `).join('');
+  document.getElementById('quiz-body').innerHTML = quizList().map((qData, qi) => `
+      <div class="quiz-item">
+        <div class="quiz-q">Q${qi + 1}. ${qData.q}</div>
+        <div>${qData.opts.map((opt, idx) => `
+          <button class="quiz-opt" id="qopt-${qi}-${idx}" onclick="answerQuiz(${qi}, ${idx})">${idx + 1}) ${opt}</button>`).join('')}
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback-${qi}"></div>
+      </div>`).join('');
 }
 
-function answerQuiz(idx) {
-  const qData = MODULE_CONTENT[state.moduleId].quiz;
+function answerQuiz(qi, idx) {
+  const qData = quizList()[qi];
   qData.opts.forEach((_, i) => {
-    const el = document.getElementById('qopt-' + i);
+    const el = document.getElementById(`qopt-${qi}-${i}`);
     el.classList.remove('correct', 'wrong');
     if (i === qData.ans) el.classList.add('correct');
     else if (i === idx) el.classList.add('wrong');
   });
-  document.getElementById('quiz-feedback').textContent = (idx === qData.ans ? '정답입니다! ' : '다시 확인해 보세요. ') + qData.exp;
+  document.getElementById(`quiz-feedback-${qi}`).textContent = (idx === qData.ans ? '정답입니다! ' : '다시 확인해 보세요. ') + qData.exp;
 }
 
 export {

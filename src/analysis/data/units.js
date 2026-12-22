@@ -4,6 +4,7 @@ const GROUPS = {
   room2: { label: '제2실 · 분광분석', color: 'indigo', icon: 'spectro' },
   room3: { label: '제3실 · 분리분석', color: 'amber', icon: 'chroma' },
   room4: { label: '제4실 · 질량·전기화학', color: 'rose', icon: 'mass' },
+  room5: { label: '제5실 · 정량 데이터·시료 처리', color: 'sky', icon: 'equilibrium' },
 };
 
 const UNITS = [
@@ -16,6 +17,10 @@ const UNITS = [
   { id: '3B', code: '3B', group: 'room3', title: '기체 크로마토그래피 (GC) 승온 분석', goal: '오븐 온도 프로그램으로 탄소수별 알케인 피크 간격을 맞춥니다.', tags: ['승온 분석', '머무름 시간', '일반 용리 문제'], preview: 't_R ∝ e^(ΔH/RT)' },
   { id: '4A', code: '4A', group: 'room4', title: '사중극자(Quadrupole) 질량분석기', goal: 'DC/RF 전압 비율로 특정 m/z 이온의 궤적만 안정하게 통과시킵니다.', tags: ['m/z', '안정 영역', '질량 필터'], preview: 'U/V 비 → 통과 m/z 선택' },
   { id: '4B', code: '4B', group: 'room4', title: '순환전압전류법 (Cyclic Voltammetry)', goal: '전극 확산층 농도 기울기와 오리 모양 전류-전위 곡선을 함께 봅니다.', tags: ['CV', '확산층', 'Randles–Ševčík'], preview: 'i_p ∝ n^(3/2) A D^(1/2) C v^(1/2)' },
+  { id: '5A', code: '5A', group: 'room5', isNew: true, title: '검량선 · 최소제곱 회귀 · 검출 한계', goal: '표준 수와 잡음을 바꾸며 R², 시료 농도 불확도, LOD·LOQ를 계산합니다.', tags: ['검량선', 'LOD/LOQ', '불확도'], preview: 'LOD = 3.3 s_y / m' },
+  { id: '5B', code: '5B', group: 'room5', isNew: true, title: '반복 측정의 신뢰 구간과 t-검정', goal: '인증 표준물질과 내 측정값의 차이가 우연인지 계통 오차인지 판정합니다.', tags: ['신뢰 구간', 't-검정', '계통 오차'], preview: 'x̄ ± t·s/√n' },
+  { id: '5C', code: '5C', group: 'room5', isNew: true, title: '용매 추출과 분배 계수', goal: 'pH와 추출 횟수에 따라 약산이 유기층으로 옮겨 가는 비율을 봅니다.', tags: ['K_D', '분배비 D', '분액 깔때기'], preview: 'D = K_D[H⁺]/([H⁺]+K_a)' },
+  { id: '5D', code: '5D', group: 'room5', isNew: true, title: '형광 분광법과 Stern-Volmer 소광', goal: '소광제 농도·온도·수명으로 동적 소광과 정적 소광을 구별합니다.', tags: ['형광', 'Stern-Volmer', '형광 수명'], preview: 'F₀/F = 1 + K_SV[Q]' },
 ];
 
 export { UNITS, GROUPS };

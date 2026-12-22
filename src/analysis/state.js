@@ -44,7 +44,7 @@ const state = {
   view: 'lobby',
   moduleId: '1A',
   showGuide: false,
-  quizOpen: false,
+  quizOpen: true,
   quizAnswered: null,
   inspector: null,
   // 1A: Polyprotic Acid Titration
