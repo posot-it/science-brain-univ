@@ -49,4 +49,4 @@ src/<페이지>/
 ## 배포
 
 빌드가 필요하므로 GitHub Pages에서 폴더를 그대로 여는 방식은 더 이상 동작하지 않습니다.
-Vercel 프로젝트 `peak-of-mountain-lab`(Root Directory 비움)이 이 프로젝트를 https://peak-of-mountain.vercel.app 에 배포합니다.
+Vercel 프로젝트 `science-brain-univ`(Root Directory 비움)가 이 프로젝트를 https://science-brain-univ.vercel.app 에 배포합니다.
