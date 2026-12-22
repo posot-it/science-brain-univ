@@ -6,7 +6,10 @@ import {
   enterLab,
   toggleGlobalPredictMode,
   switchSubTab,
+  onPredictChange,
 } from './lobby.js';
+import { createSimRoom } from '../lab-kit/sim-room.js';
+import { LAB9_MODULES } from './sims/index.js';
 import { updateNewman, setDihedral } from './labs/newman.js';
 import { updateChair, triggerRingFlip, setChairDir } from './labs/chair.js';
 import {
@@ -154,4 +157,7 @@ window.onload = function () {
   initAromaticityLab();
   initTLCLab();
   initLabQuizzes();
+  // 제9실: 공통 실험 키트로 실험 4개를 띄웁니다.
+  const lab9 = createSimRoom(document.getElementById('lab9Room'), { modules: LAB9_MODULES });
+  onPredictChange((on) => lab9.setPredict(on));
 };

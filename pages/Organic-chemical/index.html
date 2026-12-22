@@ -28,13 +28,13 @@
           <div class="space-y-2 max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">
               <span class="w-2 h-2 rounded-full bg-teal-700"></span>
-              Organic Chemistry Interactive Studio · 8 Core Labs
+              Organic Chemistry Interactive Studio · 9 Core Labs
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
               유기화학 전공 실험실
             </h1>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              교과서 평면 그림과 글로만 보던 입체형태, 반응 메커니즘, 분광학, 프론티어 오비탈(FMO), 산-염기 ARIO 원리, 방향족성과 TLC 분리를
+              교과서 평면 그림과 글로만 보던 입체형태, 반응 메커니즘, 분광학, 프론티어 오비탈(FMO), 산-염기 ARIO 원리, 방향족성과 TLC 분리, 반응 에너지와 구조-반응성(하멧·호변이성·공액)을
               변수를 직접 조작하며 눈으로 검증하는 전공 학습 시뮬레이터입니다.
             </p>
           </div>
@@ -55,11 +55,11 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
       <div class="flex items-center justify-between mb-5">
         <h2 class="text-base font-extrabold text-slate-900">실험실 목차 (원하는 주제를 선택해 입장하세요)</h2>
-        <span class="text-xs font-mono text-slate-500">총 8개 집중 실험실</span>
+        <span class="text-xs font-mono text-slate-500">총 9개 집중 실험실</span>
       </div>
 
       <div id="lobbyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- JS에서 8개 실험실 카드를 렌더링 -->
+        <!-- JS에서 9개 실험실 카드를 렌더링 -->
       </div>
     </main>
   </div>
@@ -93,6 +93,7 @@
             <button data-lab="6" onclick="enterLab(6)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제6실</button>
             <button data-lab="7" onclick="enterLab(7)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제7실</button>
             <button data-lab="8" onclick="enterLab(8)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제8실</button>
+            <button data-lab="9" onclick="enterLab(9)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제9실</button>
           </div>
 
           <button onclick="toggleGlobalPredictMode()" id="globalPredictBtn" class="px-3.5 py-2 rounded-xl border border-teal-700/30 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition">
@@ -129,7 +130,7 @@
         </div>
       </div>
 
-      <!-- 실험실 8개의 화면은 src/organic/views/lab*.js에 있고, main.js가 이 자리에 넣습니다. -->
+      <!-- 실험실 9개의 화면은 src/organic/views/lab*.js에 있고, main.js가 이 자리에 넣습니다. -->
     </main>
   </div>
 

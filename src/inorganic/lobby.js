@@ -24,7 +24,7 @@ function renderLobby(filter = 'all') {
               <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 font-mono-num text-xs font-bold">
                 ${lab.code}
               </span>
-              <span class="font-mono-num text-[11px] text-slate-400 font-medium">${lab.ch}</span>
+              <span class="font-mono-num text-[11px] text-slate-400 font-medium">${lab.isNew ? '<span class="mr-1.5 px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-bold">NEW</span>' : ''}${lab.ch}</span>
             </div>
             <div>
               <h3 class="text-base font-bold text-slate-900 group-hover:text-teal-700 transition leading-snug">

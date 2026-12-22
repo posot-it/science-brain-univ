@@ -4,6 +4,8 @@ import { CORE_PRINCIPLES } from './data/presets.js';
 import { QUIZ_DATA } from './data/quiz.js';
 import { Icon } from './components/Icon.jsx';
 import { ModuleLab } from './components/ModuleLab.jsx';
+import { SimLab } from './components/SimLab.jsx';
+import { SIM_BY_ID } from './sims/index.js';
 
 /* ---------------- 메인 애플리케이션 (로비 + 집중 실험실) ---------------- */
 function PhysicalChemistryLab() {
@@ -38,7 +40,7 @@ function PhysicalChemistryLab() {
               물리화학 전공 실험실
             </h1>
             <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
-              열역학, 분자운동론, 양자화학, 평형·동역학 전기화학의 핵심 지배 방정식과 그래프를
+              열역학, 분자운동론, 양자화학, 전기화학, 상평형·화학 평형, 통계역학·분광학의 핵심 지배 방정식과 그래프를
               실시간 물리 모션·수치 대입 계산기와 함께 직관적으로 복습하는 가상 실험실입니다.
             </p>
           </div>
@@ -67,6 +69,9 @@ function PhysicalChemistryLab() {
                         <span className="inline-flex items-center justify-center px-2 py-0.5 rounded bg-slate-100 group-hover:bg-teal-50 text-slate-700 group-hover:text-teal-800 font-mono-num text-xs font-bold">
                           실험 {mod.code}
                         </span>
+                        {mod.isNew && (
+                          <span className="ml-1.5 mr-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">NEW</span>
+                        )}
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 opacity-80 group-hover:opacity-100">
                           실험실 입장 <Icon name="arrowRight" className="w-3.5 h-3.5" />
                         </span>
@@ -157,7 +162,11 @@ function PhysicalChemistryLab() {
         </div>
 
         {/* 시뮬레이션 본체 */}
-        <ModuleLab moduleId={currentModule.id} hideResults={hideResults} />
+        {SIM_BY_ID[currentModule.id] ? (
+          <SimLab key={currentModule.id} module={SIM_BY_ID[currentModule.id]} hideResults={hideResults} />
+        ) : (
+          <ModuleLab moduleId={currentModule.id} hideResults={hideResults} />
+        )}
 
         {/* 핵심 원리 3줄 요약 */}
         {CORE_PRINCIPLES[currentModule.id] && (

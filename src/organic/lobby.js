@@ -5,6 +5,11 @@ import { LAB_DIRECTORY } from './data/lobby.js';
 // -------------------------------------------------------------------------
 
 let globalPredictMode = false;
+const predictListeners = [];
+// 제9실처럼 화면을 다시 그리는 실험이 예측 모드 변화를 알 수 있게 합니다.
+function onPredictChange(fn) {
+  predictListeners.push(fn);
+}
 
 function initLobby() {
   const grid = document.getElementById('lobbyCardsGrid');
@@ -72,6 +77,7 @@ function toggleGlobalPredictMode() {
     if (globalPredictMode) el.classList.add('predict-blur');
     else el.classList.remove('predict-blur');
   });
+  predictListeners.forEach((fn) => fn(globalPredictMode));
 }
 
 function switchSubTab(labNum, code) {
@@ -99,4 +105,5 @@ export {
   enterLab,
   toggleGlobalPredictMode,
   switchSubTab,
+  onPredictChange,
 };
