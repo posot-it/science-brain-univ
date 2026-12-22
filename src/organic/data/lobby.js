@@ -1,6 +1,7 @@
 const LAB_DIRECTORY = [
   {
     num: 1,
+    tags: ['뉴먼 투영식', '의자 반전', 'R/S 판별'],
     code: 'LAB 01 · 입체화학 [UPGRADED]',
     title: '제1실. 입체화학 & 형태 이성질체',
     summary: '뉴먼 투영식 회전 에너지 장벽, 사이클로헥세인 의자 반전(A-value), 키랄 중심 R/S 절대 배열 판별(무한 랜덤 출제 · 연속 정답 기록)을 다룹니다.',
@@ -11,6 +12,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 2,
+    tags: ['SN1/SN2/E1/E2', '굽은 화살표', '인명 반응'],
     code: 'LAB 02 · 메커니즘',
     title: '제2실. 치환·제거 경쟁 & 인명 반응 도감',
     summary: '기질·친핵체·용매에 따른 SN2/E2/SN1/E1 경쟁 분포와 유기합성 핵심 인명 반응 14종의 선택성을 비교합니다.',
@@ -21,6 +23,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 3,
+    tags: ['마르코브니코프', 'EAS 지향성', '카보닐 반응'],
     code: 'LAB 03 · 작용기 변환',
     title: '제3실. 작용기 변환 & 합성 로드맵',
     summary: '알켄의 친전자성 첨가(Markovnikov/Syn/Anti), 벤젠 EAS 지향성, 카보닐 환원·첨가·축합을 한눈에 정리합니다.',
@@ -31,6 +34,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 4,
+    tags: ['IR', '¹H/¹³C NMR', 'DEPT · MS'],
     code: 'LAB 04 · 분광학 분석',
     title: '제4실. IR · ¹H/¹³C NMR · DEPT · MS 분석실',
     summary: '분자식과 불포화도(IHD)부터 IR 흡수 밴드, ¹H NMR 분열, DEPT-90/135 위상, EI-MS 조각 이온을 종합 추론합니다.',
@@ -41,6 +45,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 5,
+    tags: ['역합성 단절', '합성 등가체', '보호기'],
     code: 'LAB 05 · 역합성 설계',
     title: '제5실. 다단계 역합성 & 시약 조립 퍼즐',
     summary: '목표 분자(TM)의 결합을 단절(⇒)하여 합성 등가체를 찾고, 부반응을 피하는 올바른 시약 순서를 조립합니다.',
@@ -51,6 +56,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 6,
+    tags: ['FMO', '전자고리화', 'Diels-Alder'],
     code: 'LAB 06 · 궤도 대칭성 [UPGRADED]',
     title: '제6실. 퍼리사이클릭 & 프론티어 오비탈(FMO)',
     summary: '전자고리화 HOMO 실시간 회전(0°→90°), [4+2] vs [2+2] Endo/Exo 궤도 겹침, [3,3]-시그마트로피 의자 TS를 시각화합니다.',
@@ -61,6 +67,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 7,
+    tags: ['pKa', 'ARIO', '공명 구조'],
     code: 'LAB 07 · 산-염기 & 공명 [UPGRADED]',
     title: '제7실. 산도(pKa · ARIO) & 공명 구조 반응성',
     summary: 'ARIO 4대 기준으로 산도를 비교하고, pH 슬라이더에 따른 이온화 곡선·분액깔때기 추출 및 공명 자리별 반응성을 진단합니다.',
@@ -71,6 +78,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 8,
+    tags: ['휘켈 규칙', 'Frost 원', 'TLC Rf'],
     code: 'LAB 08 · 방향족성 & 분리 [NEW]',
     title: '제8실. 방향족성(휘켈 · Frost 원) & TLC 분리 설계',
     summary: '휘켈 4n+2 규칙을 4단계로 판별하고 Frost 원에 π전자를 채워 보며, TLC 판에서 용매 극성·첨가제에 따른 Rf 변화로 분리 조건을 설계합니다.',
@@ -81,6 +89,7 @@ const LAB_DIRECTORY = [
   },
   {
     num: 9,
+    tags: ['속도론/열역학 지배', '하멧 ρσ', '케토-엔올', 'λmax'],
     code: 'LAB 09 · 반응 에너지 & 구조-반응성 [NEW]',
     title: '제9실. 속도론적/열역학적 지배 · 하멧 도시 · 호변이성 · 공액과 UV',
     summary: '1,2-/1,4-첨가 비율이 온도·시간에 따라 뒤집히는 모습, 치환기 효과를 숫자로 나타내는 하멧 ρσ, 케토-엔올 함량, 공액 길이에 따른 λmax를 실험 4개로 다룹니다.',

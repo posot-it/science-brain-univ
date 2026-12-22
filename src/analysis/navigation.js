@@ -7,11 +7,9 @@ import { renderModule } from './render.js';
 // =========================================================================
 // NAVIGATION & UI CONTROL FUNCTIONS
 // =========================================================================
+// 공통 틀이 목차로 돌아갈 때 부릅니다 (애니메이션 멈춤용).
 function goHome() {
   state.view = 'lobby';
-  document.getElementById('view-lobby').classList.remove('hidden');
-  document.getElementById('view-lab').classList.add('hidden');
-  updateTopNavHighlight('home');
 }
 
 function openModule(modId) {
@@ -31,20 +29,10 @@ function openModule(modId) {
     state.m3B.isPlaying = true;
   }
 
-  document.getElementById('view-lobby').classList.add('hidden');
-  document.getElementById('view-lab').classList.remove('hidden');
-
   const roomKey = MODULE_ROOM_MAP[modId];
-  updateTopNavHighlight(roomKey);
 
   const room = ROOMS[roomKey];
   document.getElementById('lab-room-badge').textContent = room.badge;
-
-  // Render module switcher pills for this room
-  const pillsEl = document.getElementById('room-module-pills');
-  pillsEl.innerHTML = room.modules.map(m => `
-        <button class="module-pill ${m.id === modId ? 'active' : ''}" onclick="openModule('${m.id}')">${m.label}</button>
-      `).join('');
 
   const content = MODULE_CONTENT[modId];
   document.getElementById('module-heading').textContent = content.title;
@@ -75,13 +63,6 @@ function openModule(modId) {
   // Build Controls & Render Module
   buildControls(modId);
   renderModule();
-}
-
-function updateTopNavHighlight(activeKey) {
-  ['home', 'room1', 'room2', 'room3', 'room4'].forEach(k => {
-    const el = document.getElementById('nav-' + k);
-    if (el) el.classList.toggle('active', k === activeKey);
-  });
 }
 
 function inspectPart(partKey) {

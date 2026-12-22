@@ -10,29 +10,12 @@
   <meta property="og:title" content="생유기·생화학 입체 뷰어" />
   <meta property="og:description" content="탄수화물 피셔·하워스 고리화와 아노머, 아미노산 pI 적정과 펩타이드 결합 평면성" />
   <meta property="og:url" content="https://science-brain-univ.vercel.app/Bio-chemical/" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen p-4 sm:p-6">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- ======================================================================= -->
-  <!-- [생화학 과목 복사 영역 1: HTML UI 섹션]                                  -->
-  <!-- 아래 <section id="bioorganic-module"> 전체를 생화학 HTML에 붙여넣으세요. -->
-  <!-- ======================================================================= -->
-  <section id="bioorganic-module" class="max-w-7xl mx-auto space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-      <div>
-        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Bioorganic &amp; Biochemistry Module · Carbohydrates &amp; Peptides</span>
-        <h2 class="text-lg sm:text-xl font-bold mt-0.5">생유기·생화학 입체 뷰어: 탄수화물 고리화 &amp; 아미노산/펩타이드 평면성</h2>
-      </div>
-      <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
-        <button onclick="switchBioTab('A')" id="bioTabBtn-A" class="bio-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 text-white">
-          A. 단당류 피셔 ↔ 하워스 &amp; 아노머
-        </button>
-        <button onclick="switchBioTab('B')" id="bioTabBtn-B" class="bio-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400">
-          B. 아미노산 pI 적정 &amp; 펩타이드 결합 평면성
-        </button>
-      </div>
-    </div>
-
+  <!-- 머리글 · 목차 · 이전/다음은 공통 틀 src/lab-shell 이 그립니다. -->
+  <section id="bioorganic-module" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
     <!-- SUB-MODULE A: 탄수화물 피셔 -> 하워스 고리 닫힘 & 변선광(Mutarotation) -->
     <div id="bioPanel-A" class="bio-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-4 space-y-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">

@@ -1,12 +1,8 @@
 import './styles.css';
-import {
-  renderLobby,
-  renderQuickTabs,
-  goLobby,
-  togglePredictMode,
-  filterLobby,
-  openLab,
-} from './lobby.js';
+import { togglePredictMode, openLab } from './lobby.js';
+import { LABS_META } from './data/lobby.js';
+import { mountLabShell } from '../lab-shell/shell.js';
+import { ICONS, LOGO, HERO_FLASK } from '../lab-shell/icons.js';
 import {
   initLab1Buttons,
   renderLab1,
@@ -56,9 +52,6 @@ import { LAB9_MODULES } from './sims/index.js';
 
 // HTML의 onclick 등 속성에서 부르는 함수는 전역(window)에 있어야 해서 따로 연결합니다.
 Object.assign(window, {
-  goLobby,
-  togglePredictMode,
-  filterLobby,
   renderLab1,
   triggerSymOp,
   setLab1SubTab,
@@ -101,14 +94,55 @@ Object.assign(window, {
    초기화 실행
 ========================================================================== */
 window.addEventListener('DOMContentLoaded', () => {
-  renderLobby('all');
-  renderQuickTabs();
   initLab1Buttons();
   initLab2Drag();
   initLab4Drag();
   initLab5Buttons();
-  mountLab9();
+  const lab9 = mountLab9();
+  mountShell(lab9);
 });
+
+/* ==========================================================================
+   머리글 · 목차 · 이전/다음: 공통 틀(src/lab-shell)
+========================================================================== */
+const LAB_ICON = { 1: 'symmetry', 2: 'orbital', 3: 'spectro', 4: 'complex', 5: 'orbital', 6: 'mechanism', 7: 'cycle', 8: 'solid', 9: 'ladder' };
+const LAB_TAGS = {
+  1: ['점군', '지표표', 'IR/Raman 선택률'],
+  2: ['CFSE', '얀-텔러', '고스핀/저스핀'],
+  3: ['π-주개/받개', '항기호', 'UV-Vis 보색'],
+  4: ['cis/trans · fac/mer', 'Δ/Λ', '18전자 규칙'],
+  5: ['MO 도표', 's-p 섞임', '결합 차수·자기성'],
+  6: ['트랜스 효과', 'D/A 메커니즘', '내/외부권 전자 전달'],
+  7: ['윌킨슨', '몬산토', '산화적 첨가/환원적 제거'],
+  8: ['SC·BCC·FCC·HCP', '스피넬', '띠 이론·도핑'],
+  9: ['보른-하버', '프로스트 도표', '반지름 비', '킬레이트 효과'],
+};
+function mountShell(lab9) {
+  mountLabShell({
+    key: 'sbu_inorganic',
+    brand: { name: '무기화학 실험실', badge: 'Science Brain', sub: '대칭·군론 · 결정장/리간드장 · 배위 화학 · 분자 오비탈 · 유기금속 · 고체 · 열화학', logo: LOGO },
+    hero: {
+      chip: '대학 전공 · 무기화학',
+      note: `Miessler 《Inorganic Chemistry》 기반 ${LABS_META.length}개 실험실`,
+      title: '구조와 오비탈을 직접 돌려 보며 익히는 무기화학 실험실',
+      desc: '분자 대칭 조작, d-오비탈 갈라짐, 배위 이성질체, MO 에너지 준위, 촉매 순환, 결정 격자와 띠 이론, 보른-하버 순환까지 <strong>대상 선택 → 변수 조작 → 원리 확인</strong> 순서로 탐구합니다.',
+      feature: { svg: HERO_FLASK, title: '3D 구조 & 에너지 도표', items: ['드래그 회전 3D 뷰어', '수치·정답 가리기 모드', '실험실별 진단 지표'] },
+    },
+    groups: {
+      structure: { label: '대칭·오비탈·고체', color: 'indigo', icon: ICONS.symmetry },
+      coordination: { label: '착물·스펙트럼·촉매', color: 'teal', icon: ICONS.complex },
+      thermo: { label: '열화학·산화환원', color: 'amber', icon: ICONS.ladder },
+    },
+    units: LABS_META.map((l) => ({
+      id: String(l.id), code: l.code, group: l.cat, title: l.title, goal: l.subtitle,
+      tags: LAB_TAGS[l.id], preview: `${l.ch} · ${l.steps.join(' → ')}`, isNew: l.isNew,
+    })).map((u) => ({ ...u, icon: ICONS[LAB_ICON[u.id]] })),
+    workspace: document.getElementById('appRoot'),
+    onOpen: (id) => openLab(Number(id)),
+    onPredict: (on) => { togglePredictMode(on); lab9.setPredict(on); },
+    footer: { left: '무기화학 전공 실험실', right: 'Symmetry · Ligand Field · Coordination · MO · Organometallics · Solid State' },
+  });
+}
 
 /* ==========================================================================
    제9실: 공통 실험 키트로 실험 4개(보른-하버 · 프로스트 · 반지름 비 · 킬레이트)
@@ -118,8 +152,5 @@ function mountLab9() {
   panel.id = 'lab-9';
   panel.className = 'lab-panel hidden';
   document.getElementById('lab-8').after(panel);
-  const room = createSimRoom(panel, { modules: LAB9_MODULES });
-  const toggle = document.getElementById('predictToggle');
-  room.setPredict(toggle.checked);
-  toggle.addEventListener('change', () => room.setPredict(toggle.checked));
+  return createSimRoom(panel, { modules: LAB9_MODULES });
 }
