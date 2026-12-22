@@ -65,7 +65,7 @@ export default `
         <span id="alkeneProductName" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">1-Bromo-1-methylcyclohexane</span>
       </div>
       <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 my-auto">
-        <svg id="alkeneSvg" viewBox="0 0 640 230" class="w-full h-auto chem-svg"></svg>
+        <svg id="alkeneSvg" viewBox="0 0 640 200" class="w-full h-auto chem-svg"></svg>
       </div>
       <div id="alkeneSummaryBox" class="mt-3 p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900"></div>
     </div>
@@ -143,6 +143,10 @@ export default `
           <div id="easPctP" class="font-mono text-lg font-extrabold text-sky-900 mt-0.5">34%</div>
         </div>
       </div>
+        <div class="mt-4 bg-slate-50 rounded-xl border border-slate-200 p-3">
+          <svg id="easSigmaSvg" viewBox="0 0 640 330" class="w-full h-auto chem-svg"></svg>
+        </div>
+        <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">친전자체 E가 붙은 탄소(sp³)를 뺀 다섯 탄소에 양전하가 퍼지는데, 그 위치는 항상 E 자리에서 오르토·파라입니다. 양전하가 치환기 탄소(맨 위)에 오는 공명 구조가 있는지, 그 구조가 안정한지(초록) 불안정한지(빨강)를 보면 지향성이 풀립니다.</p>
     </div>
   </div>
 

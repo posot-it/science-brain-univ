@@ -148,7 +148,9 @@ export default {
     for (let T = 0; T <= 100; T += 50) t2 += text(X1 - 6, sy(T) + 3, T, { size: 9, anchor: 'end', opacity: 0.7 });
     const labels = s.peaks.filter((q) => q[3]).map(([c, , , name]) => {
       const T = 100 * 10 ** -absAt(s, c, p.res);
-      return `<line x1="${sx(c)}" y1="${sy(T) + 2}" x2="${sx(c)}" y2="${sy(T) + 12}" stroke="#DC2626"/>${text(sx(c), sy(T) + 23, `${name} ${c}`, { size: 8.5, anchor: 'middle', color: '#B91C1C', weight: 700 })}`;
+      const below = sy(T) + 23 < Y1 + H1 - 4;
+      const ly = below ? sy(T) + 23 : sy(T) - 8;
+      return `${below ? `<line x1="${sx(c)}" y1="${sy(T) + 2}" x2="${sx(c)}" y2="${sy(T) + 12}" stroke="#DC2626"/>` : ''}${text(sx(c) + (below ? 0 : 6), ly, `${name} ${c}`, { size: 8.5, anchor: below ? 'middle' : 'start', color: '#B91C1C', weight: 700 })}`;
     }).join('');
 
     const svg = stageSvg(`
