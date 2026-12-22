@@ -14,9 +14,17 @@ import hump10d from './hump-10d.js';
 
 export const LAB10_MODULES = [pourbaix10a, ellingham10b, spin10c, hump10d];
 
+// 제11실 · 리간드와 전자 세기 심화 (π-역결합 · 합토수/NO · 금속–금속 결합 · 역전된 리간드장)
+import backbond11a from './backbond-11a.js';
+import count11b from './count-11b.js';
+import mmbond11c from './mmbond-11c.js';
+import inverted11d from './inverted-11d.js';
+
+export const LAB11_MODULES = [backbond11a, count11b, mmbond11c, inverted11d];
+
 // 「그래프·식 읽는 법」 카드
 import { MODULE_GUIDES } from '../data/guides.js';
 
-[...LAB9_MODULES, ...LAB10_MODULES].forEach((m) => {
+[...LAB9_MODULES, ...LAB10_MODULES, ...LAB11_MODULES].forEach((m) => {
   if (!m.meta.guide && MODULE_GUIDES[m.id]) m.meta.guide = MODULE_GUIDES[m.id];
 });
