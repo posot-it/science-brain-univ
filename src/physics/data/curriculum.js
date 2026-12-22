@@ -1,4 +1,4 @@
-/* ---------------- 커리큘럼 메타데이터 (4부 8단원) ---------------- */
+/* ---------------- 커리큘럼 메타데이터 (6부 12단원) ---------------- */
 const CURRICULUM = [
   {
     part: "제1부",
@@ -89,6 +89,56 @@ const CURRICULUM = [
         subtitle: "과전압(η)에 따른 순전류 밀도와 고과전압 타펠 기울기 해석",
         formula: "j = j₀ [exp((1-α)nFη/RT) - exp(-αnFη/RT)]",
         keywords: ["교환전류밀도 j₀", "과전압 η", "전이계수 α", "타펠 기울기"]
+      }
+    ]
+  },
+  {
+    part: "제5부",
+    title: "상평형과 화학 평형",
+    desc: "화학 퍼텐셜이 같아지는 조건: 상 경계 곡선과 깁스 에너지 최소",
+    modules: [
+      {
+        id: "5A",
+        code: "5A",
+        title: "상평형 그림과 클라우지우스-클라페이롱 식",
+        subtitle: "삼중점·임계점, 증기압 곡선과 물의 음의 융해 곡선 기울기",
+        formula: "dP/dT = ΔH / (TΔV),   ln P = -ΔvapH/(RT) + C",
+        keywords: ["P-T 상평형 그림", "삼중점", "초임계 유체", "끓는점과 압력"],
+        isNew: true
+      },
+      {
+        id: "5B",
+        code: "5B",
+        title: "반응 진행도와 깁스 에너지 최소",
+        subtitle: "N₂O₄ ⇌ 2NO₂의 G(ξ) 곡선, 평형 상수와 반트호프 식",
+        formula: "Δ_rG = Δ_rG° + RT ln Q,   d ln K / d(1/T) = -Δ_rH°/R",
+        keywords: ["반응 진행도 ξ", "혼합 엔트로피", "르샤틀리에", "반트호프 도시"],
+        isNew: true
+      }
+    ]
+  },
+  {
+    part: "제6부",
+    title: "통계역학과 분자 분광학",
+    desc: "볼츠만 분포가 정하는 준위 점유와, 그것이 스펙트럼 세기로 나타나는 모습",
+    modules: [
+      {
+        id: "6A",
+        code: "6A",
+        title: "볼츠만 분포와 분자 분배함수",
+        subtitle: "준위 간격 대 kT, 축퇴도와 분배함수 q, 평균 에너지",
+        formula: "p_i = g_i e^(-ε_i/kT) / q,   q = Σ g_i e^(-ε_i/kT)",
+        keywords: ["볼츠만 인자", "분배함수", "회전 축퇴도", "두 준위 계"],
+        isNew: true
+      },
+      {
+        id: "6B",
+        code: "6B",
+        title: "진동-회전 스펙트럼과 결합 길이",
+        subtitle: "HCl·DCl·CO의 P·R 가지, 선 간격 2B로 결합 길이 구하기",
+        formula: "B = h / (8π²cμr²),   R(J): ν̃₀ + 2B(J+1)",
+        keywords: ["ΔJ = ±1", "P·R 가지", "동위원소 효과", "B₁ < B₀"],
+        isNew: true
       }
     ]
   }

@@ -51,6 +51,8 @@ import {
   setBandPreset,
   updateLab8Band,
 } from './labs/solidState.js';
+import { createSimRoom } from '../lab-kit/sim-room.js';
+import { LAB9_MODULES } from './sims/index.js';
 
 // HTML의 onclick 등 속성에서 부르는 함수는 전역(window)에 있어야 해서 따로 연결합니다.
 Object.assign(window, {
@@ -105,4 +107,19 @@ window.addEventListener('DOMContentLoaded', () => {
   initLab2Drag();
   initLab4Drag();
   initLab5Buttons();
+  mountLab9();
 });
+
+/* ==========================================================================
+   제9실: 공통 실험 키트로 실험 4개(보른-하버 · 프로스트 · 반지름 비 · 킬레이트)
+========================================================================== */
+function mountLab9() {
+  const panel = document.createElement('div');
+  panel.id = 'lab-9';
+  panel.className = 'lab-panel hidden';
+  document.getElementById('lab-8').after(panel);
+  const room = createSimRoom(panel, { modules: LAB9_MODULES });
+  const toggle = document.getElementById('predictToggle');
+  room.setPredict(toggle.checked);
+  toggle.addEventListener('change', () => room.setPredict(toggle.checked));
+}
