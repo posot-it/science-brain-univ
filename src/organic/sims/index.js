@@ -14,9 +14,17 @@ import polymer10d from './polymer-10d.js';
 
 export const LAB10_MODULES = [sn10a, radical10b, kie10c, polymer10d];
 
+// 제11실 · 반응 이론 (BEP · 마커스 · 해먼드 · HSAB)
+import bep11a from './bep-11a.js';
+import marcus11b from './marcus-11b.js';
+import hammond11c from './hammond-11c.js';
+import hsab11d from './hsab-11d.js';
+
+export const LAB11_MODULES = [bep11a, marcus11b, hammond11c, hsab11d];
+
 // 「그래프·식 읽는 법」 카드
 import { MODULE_GUIDES } from '../data/guides.js';
 
-[...LAB9_MODULES, ...LAB10_MODULES].forEach((m) => {
+[...LAB9_MODULES, ...LAB10_MODULES, ...LAB11_MODULES].forEach((m) => {
   if (!m.meta.guide && MODULE_GUIDES[m.id]) m.meta.guide = MODULE_GUIDES[m.id];
 });

@@ -12,7 +12,7 @@ import { ICONS, LOGO, HERO_FLASK } from '../lab-shell/icons.js';
 import { createSimRoom } from '../lab-kit/sim-room.js';
 import { mountGuide } from '../lab-kit/guide.js';
 import { LAB_GUIDES } from './data/guides.js';
-import { LAB9_MODULES, LAB10_MODULES } from './sims/index.js';
+import { LAB9_MODULES, LAB10_MODULES, LAB11_MODULES } from './sims/index.js';
 import { updateNewman, setDihedral } from './labs/newman.js';
 import { updateChair, triggerRingFlip, setChairDir } from './labs/chair.js';
 import {
@@ -147,7 +147,7 @@ const GROUPS = {
   orbital: { label: '오비탈·산염기·방향족', color: 'amber', icon: ICONS.orbital },
   energy: { label: '반응 에너지·정량', color: 'rose', icon: ICONS.kinetics },
 };
-const LAB_GROUP = { 1: 'stereo', 2: 'stereo', 3: 'synth', 4: 'synth', 5: 'synth', 6: 'orbital', 7: 'orbital', 8: 'orbital', 9: 'energy', 10: 'energy' };
+const LAB_GROUP = { 1: 'stereo', 2: 'stereo', 3: 'synth', 4: 'synth', 5: 'synth', 6: 'orbital', 7: 'orbital', 8: 'orbital', 9: 'energy', 10: 'energy', 11: 'energy' };
 mountLabShell({
   key: 'sbu_organic',
   brand: { name: '유기화학 실험실', badge: 'Science Brain', sub: '입체화학 · 메커니즘 · 분광학 · 역합성 · FMO · 산-염기 · 방향족성', logo: LOGO },
@@ -200,4 +200,7 @@ window.onload = function () {
   // 제10실
   const lab10 = createSimRoom(document.getElementById('lab10Room'), { modules: LAB10_MODULES });
   onPredictChange((on) => lab10.setPredict(on));
+  // 제11실 · 반응 이론
+  const lab11 = createSimRoom(document.getElementById('lab11Room'), { modules: LAB11_MODULES });
+  onPredictChange((on) => lab11.setPredict(on));
 };
