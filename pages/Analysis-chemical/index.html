@@ -87,17 +87,16 @@
 
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div style="font-size:14px;font-weight:700;color:var(--text-primary);">스스로 확인하기 (개념 점검)</div>
-            <button class="choice-btn" id="quiz-toggle-btn" onclick="toggleQuiz()">문항 펼치기</button>
+            <div style="font-size:14px;font-weight:700;color:var(--text-primary);">스스로 확인하기 (3문항)</div>
+            <button class="choice-btn" id="quiz-toggle-btn" onclick="toggleQuiz()">문항 접기</button>
           </div>
-          <div id="quiz-body" class="hidden" style="margin-top:10px;">
-            <div id="quiz-question" style="font-size:13px;font-weight:600;color:var(--text-primary);"></div>
-            <div id="quiz-options"></div>
-            <div id="quiz-feedback" style="font-size:12.5px;margin-top:8px;color:var(--text-secondary);"></div>
-          </div>
+          <div id="quiz-body" style="margin-top:10px;"></div>
         </div>
       </div>
     </section>
+
+    <!-- 제5실 · 정량 데이터와 시료 처리 (공통 실험 키트로 그림) -->
+    <section id="view-lab5" class="hidden"></section>
   </main>
 
   <script type="module" src="/src/analysis/main.js"></script>

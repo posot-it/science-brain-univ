@@ -48,7 +48,7 @@ import {
   updateLab8Band,
 } from './labs/solidState.js';
 import { createSimRoom } from '../lab-kit/sim-room.js';
-import { LAB9_MODULES } from './sims/index.js';
+import { LAB9_MODULES, LAB10_MODULES } from './sims/index.js';
 
 // HTML의 onclick 등 속성에서 부르는 함수는 전역(window)에 있어야 해서 따로 연결합니다.
 Object.assign(window, {
@@ -99,13 +99,14 @@ window.addEventListener('DOMContentLoaded', () => {
   initLab4Drag();
   initLab5Buttons();
   const lab9 = mountLab9();
-  mountShell(lab9);
+  const lab10 = mountLab10();
+  mountShell([lab9, lab10]);
 });
 
 /* ==========================================================================
    머리글 · 목차 · 이전/다음: 공통 틀(src/lab-shell)
 ========================================================================== */
-const LAB_ICON = { 1: 'symmetry', 2: 'orbital', 3: 'spectro', 4: 'complex', 5: 'orbital', 6: 'mechanism', 7: 'cycle', 8: 'solid', 9: 'ladder' };
+const LAB_ICON = { 1: 'symmetry', 2: 'orbital', 3: 'spectro', 4: 'complex', 5: 'orbital', 6: 'mechanism', 7: 'cycle', 8: 'solid', 9: 'ladder', 10: 'electro' };
 const LAB_TAGS = {
   1: ['점군', '지표표', 'IR/Raman 선택률'],
   2: ['CFSE', '얀-텔러', '고스핀/저스핀'],
@@ -116,8 +117,9 @@ const LAB_TAGS = {
   7: ['윌킨슨', '몬산토', '산화적 첨가/환원적 제거'],
   8: ['SC·BCC·FCC·HCP', '스피넬', '띠 이론·도핑'],
   9: ['보른-하버', '프로스트 도표', '반지름 비', '킬레이트 효과'],
+  10: ['푸르베 도표', '엘링엄 도표', '스핀 교차', 'CFSE 이중 봉우리'],
 };
-function mountShell(lab9) {
+function mountShell(rooms) {
   mountLabShell({
     key: 'sbu_inorganic',
     brand: { name: '무기화학 실험실', badge: 'Science Brain', sub: '대칭·군론 · 결정장/리간드장 · 배위 화학 · 분자 오비탈 · 유기금속 · 고체 · 열화학', logo: LOGO },
@@ -139,7 +141,7 @@ function mountShell(lab9) {
     })).map((u) => ({ ...u, icon: ICONS[LAB_ICON[u.id]] })),
     workspace: document.getElementById('appRoot'),
     onOpen: (id) => openLab(Number(id)),
-    onPredict: (on) => { togglePredictMode(on); lab9.setPredict(on); },
+    onPredict: (on) => { togglePredictMode(on); rooms.forEach((r) => r.setPredict(on)); },
     footer: { left: '무기화학 전공 실험실', right: 'Symmetry · Ligand Field · Coordination · MO · Organometallics · Solid State' },
   });
 }
@@ -153,4 +155,15 @@ function mountLab9() {
   panel.className = 'lab-panel hidden';
   document.getElementById('lab-8').after(panel);
   return createSimRoom(panel, { modules: LAB9_MODULES });
+}
+
+/* ==========================================================================
+   제10실: 공통 실험 키트로 실험 4개(푸르베 · 엘링엄 · 스핀 교차 · 이중 봉우리)
+========================================================================== */
+function mountLab10() {
+  const panel = document.createElement('div');
+  panel.id = 'lab-10';
+  panel.className = 'lab-panel hidden';
+  document.getElementById('lab-9').after(panel);
+  return createSimRoom(panel, { modules: LAB10_MODULES });
 }

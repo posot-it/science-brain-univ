@@ -1,0 +1,10 @@
+@config "./tailwind.config.js";
+@tailwind utilities;
+
+/* 공통 실험 키트에서 쓰는 숫자 글꼴 */
+#view-lab5 .font-mono-num {
+  font-variant-numeric: tabular-nums;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+#view-lab5 button { font-family: inherit; cursor: pointer; }
+#view-lab5 input[type="range"] { accent-color: #0F766E; }
