@@ -16,87 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="container" id="lab-workspace">
-    <!-- 목차(허브)와 머리글은 공통 틀 src/lab-shell 이 그립니다. -->
-    <section id="view-lab">
-      <!-- Top Interactive Apparatus Schematic -->
-      <div class="schematic-card">
-        <div class="schematic-header">
-          <div>
-            <span class="section-tag" id="lab-room-badge">ROOM 01</span>
-            <h2 id="module-heading" style="font-size:18px;font-weight:700;margin-top:6px;">모듈 제목</h2>
-          </div>
-          <span class="schematic-hint">도식 내 장치 부위를 클릭하면 상세 원리가 표시됩니다</span>
-        </div>
-
-        <div class="svg-frame" id="apparatus-svg-container"></div>
-
-        <!-- Component Inspector -->
-        <div class="inspector-box" id="component-inspector">
-          <div class="min-w-0" style="flex:1;">
-            <div class="inspector-title" id="inspector-title">부품 정밀 진단 · 장치 부위를 클릭하세요</div>
-            <div class="inspector-desc" id="inspector-desc">
-              위 실험 장치 도식에서 광원, 컬럼, 전극, 검출기 등 원하는 부품을 클릭하면 해당 부품의 물리·화학적 작동 원리를 확인할 수 있습니다.
-            </div>
-            <div class="btn-row" id="inspector-part-btns" style="margin-top:8px;"></div>
-          </div>
-          <div class="inspector-eq mono" id="inspector-eq">Select a component</div>
-        </div>
-      </div>
-
-      <!-- Main 2-Column Interactive Workspace -->
-      <div class="workspace-grid">
-        <!-- Left: Controls & Live Readouts -->
-        <div class="card">
-          <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--text-primary);">
-            실험 변수 제어 및 실시간 계측값
-          </div>
-          <div id="controls-container"></div>
-          <div class="metrics-grid" id="metrics-container"></div>
-        </div>
-
-        <!-- Right: Synchronized Charts & Key Reading Guide -->
-        <div class="min-w-0">
-          <div class="card">
-            <div class="chart-header">
-              <div class="chart-title" id="chart-title">실시간 분석 데이터 그래프</div>
-              <button class="guide-toggle-btn" id="guide-toggle-btn" onclick="toggleChartGuide()">
-                [해석 가이드 표시]
-              </button>
-            </div>
-            <div class="svg-frame" id="chart-svg-container"></div>
-            <div class="guide-summary-strip hidden" id="guide-summary-strip"></div>
-          </div>
-
-          <!-- 「그래프 핵심 독해법」 Card -->
-          <div class="reading-card">
-            <div class="reading-card-title">📊 그래프 핵심 독해법</div>
-            <div class="axes-pill-row" id="reading-axes"></div>
-            <ul class="reading-list" id="reading-points"></ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom: Core Equation & Self-Check Quiz -->
-      <div class="bottom-grid">
-        <div class="card">
-          <div style="font-size:14px;font-weight:700;color:var(--text-primary);">핵심 지배 방정식 및 이론 요약</div>
-          <div class="eq-box mono" id="core-equation"></div>
-          <p id="core-theory-text" style="font-size:13px;color:var(--text-secondary);margin-top:10px;"></p>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <div style="font-size:14px;font-weight:700;color:var(--text-primary);">스스로 확인하기 (3문항)</div>
-            <button class="choice-btn" id="quiz-toggle-btn" onclick="toggleQuiz()">문항 접기</button>
-          </div>
-          <div id="quiz-body" style="margin-top:10px;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 제5실 · 정량 데이터와 시료 처리 (공통 실험 키트로 그림) -->
-    <section id="view-lab5" class="hidden"></section>
+  <main id="lab-workspace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 목차(허브)와 머리글은 공통 틀 src/lab-shell 이 그립니다. 실험 방은 src/lab-kit/sim-room.js -->
+    <div id="sim-room"></div>
   </main>
 
   <script type="module" src="/src/analysis/main.js"></script>
