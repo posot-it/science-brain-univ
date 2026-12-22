@@ -11,8 +11,10 @@ import phase5a from './phase-5a.js';
 import equilibrium5b from './equilibrium-5b.js';
 import boltzmann6a from './boltzmann-6a.js';
 import rovib6b from './rovib-6b.js';
+import { GUIDES } from './guides.js';
 
 const SIM_MODULES = [carnot1a, vdw1b, mb2a, consecutive2b, pib3a, qho3b, nernst4a, bv4b, phase5a, equilibrium5b, boltzmann6a, rovib6b];
+SIM_MODULES.forEach((m) => { if (!m.meta.guide && GUIDES[m.id]) m.meta.guide = GUIDES[m.id]; });
 const SIM_BY_ID = Object.fromEntries(SIM_MODULES.map((m) => [m.id, m]));
 
 export { SIM_MODULES, SIM_BY_ID };

@@ -1,4 +1,5 @@
 import { ALKENE_REACTIONS, EAS_GROUPS } from '../data/synthesis.js';
+import { drawAlkeneMechanism, drawSigmaComplexes, drawCarbonylFlow } from './synthesisViz.js';
 
 // -------------------------------------------------------------------------
 // 3-A, 3-B, 3-C. 작용기 변환 & 합성 로드맵
@@ -13,22 +14,8 @@ function updateAlkene() {
   document.getElementById('alkeneMechNote').textContent = rxn.note;
   document.getElementById('alkeneSummaryBox').innerHTML = `<strong>핵심 요약:</strong> ${rxn.summary}`;
 
-  document.getElementById('alkeneSvg').innerHTML = `
-        <polygon points="95,75 155,40 215,75 215,145 155,180 95,145" fill="none" stroke="#0F172A" stroke-width="3" />
-        <line x1="205" y1="80" x2="205" y2="140" stroke="#0F766E" stroke-width="3" />
-        <line x1="215" y1="75" x2="258" y2="50" stroke="#0F172A" stroke-width="3" />
-        <text x="275" y="50" font-size="13" font-weight="800" fill="#0F172A">CH₃</text>
-        <text x="155" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748B">1-메틸사이클로헥센</text>
-
-        <line x1="295" y1="110" x2="415" y2="110" stroke="#D97706" stroke-width="3" />
-        <polygon points="422,110 408,103 408,117" fill="#D97706" />
-        <text x="355" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">${rxn.reagent}</text>
-
-        <rect x="435" y="45" width="185" height="130" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2" />
-        <text x="527" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">${rxn.regio}</text>
-        <text x="527" y="108" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">${rxn.prod}</text>
-        <text x="527" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369A1">${rxn.stereo}</text>
-      `;
+  const key = document.getElementById('alkeneReagent').value;
+  document.getElementById('alkeneSvg').innerHTML = drawAlkeneMechanism(key, rxn.reagent);
 }
 
 function updateEAS() {
@@ -54,6 +41,9 @@ function updateEAS() {
   } else {
     warnEl.classList.add('hidden');
   }
+
+  const sig = document.getElementById('easSigmaSvg');
+  if (sig) sig.innerHTML = drawSigmaComplexes(grp);
 
   const bars = [
     { label: 'Ortho (1,2-)', pct: data.o, col: '#0F766E', x: 130 },
@@ -135,22 +125,7 @@ function updateCarbonyl() {
   document.getElementById('carbDesc').textContent = desc;
   document.getElementById('carbMechTip').innerHTML = `<strong>메커니즘 포인트:</strong> ${tip}`;
 
-  const subLabels = { aldehyde: '알데하이드 (R–CHO)', ketone: '케톤 (R₂C=O)', acid: '카복실산 (R–COOH)', ester: '에스터 (R–COOR′)', acyl: '산염화물 (R–COCl)' };
-  const reagLabel = document.getElementById('carbReagent').selectedOptions[0].text.split('(')[0].trim();
-
-  document.getElementById('carbSvg').innerHTML = `
-        <rect x="25" y="55" width="185" height="105" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
-        <text x="117" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">출발 카보닐</text>
-        <text x="117" y="118" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">${subLabels[sub]}</text>
-
-        <line x1="225" y1="108" x2="395" y2="108" stroke="#D97706" stroke-width="3" />
-        <polygon points="402,108 388,101 388,115" fill="#D97706" />
-        <text x="310" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">${reagLabel}</text>
-
-        <rect x="415" y="55" width="200" height="105" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="2.2" />
-        <text x="515" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">최종 결과</text>
-        <text x="515" y="118" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">${tag}</text>
-      `;
+  document.getElementById('carbSvg').innerHTML = drawCarbonylFlow(sub, reag);
 }
 
 export { updateAlkene, updateEAS, updateCarbonyl };

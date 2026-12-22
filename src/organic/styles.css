@@ -1,6 +1,10 @@
 @config "./tailwind.config.js";
 
 /* 페이지 전용 스타일 */
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
 body {
   background-color: #F8FAFC;
   color: #0F172A;

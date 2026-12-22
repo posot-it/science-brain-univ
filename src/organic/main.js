@@ -10,6 +10,8 @@ import { LAB_DIRECTORY } from './data/lobby.js';
 import { mountLabShell } from '../lab-shell/shell.js';
 import { ICONS, LOGO, HERO_FLASK } from '../lab-shell/icons.js';
 import { createSimRoom } from '../lab-kit/sim-room.js';
+import { mountGuide } from '../lab-kit/guide.js';
+import { LAB_GUIDES } from './data/guides.js';
 import { LAB9_MODULES, LAB10_MODULES } from './sims/index.js';
 import { updateNewman, setDihedral } from './labs/newman.js';
 import { updateChair, triggerRingFlip, setChairDir } from './labs/chair.js';
@@ -135,6 +137,8 @@ Object.assign(window, {
 // -------------------------------------------------------------------------
 // 실험실 화면 마크업을 먼저 넣어야 아래 초기화 함수들이 요소를 찾을 수 있습니다.
 mountLabViews();
+// 1~8실 아래에 「그래프·식 읽는 법」 카드를 붙입니다.
+Object.entries(LAB_GUIDES).forEach(([n, g]) => mountGuide(document.getElementById(`lab-${n}`), g));
 
 // 머리글 · 목차 · 이전/다음은 공통 틀(src/lab-shell)이 맡습니다.
 const GROUPS = {

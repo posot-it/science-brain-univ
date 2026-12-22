@@ -103,7 +103,22 @@ export default `
           <h3 class="text-sm font-extrabold text-slate-900">반응 좌표 에너지 도표 (Reaction Coordinate Diagram)</h3>
           <span id="energyDiagramType" class="text-xs font-mono text-teal-700 font-bold">1단계 협동 반응 (1 TS)</span>
         </div>
-        <svg id="rxnEnergySvg" viewBox="0 0 640 205" class="w-full h-auto chem-svg"></svg>
+        <svg id="rxnEnergySvg" viewBox="0 0 640 210" class="w-full h-auto chem-svg"></svg>
+        <p class="mt-2 text-[11px] text-slate-500 leading-relaxed">진한 실선이 주반응, 점선이 경쟁 경로입니다. 생성물 비율은 장벽(ΔG‡) 차이로 정해져요: 비율 = e^(ΔΔG‡/RT). 상온에서 장벽이 약 5.7 kJ/mol 낮으면 10배 더 빨라집니다.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-extrabold text-slate-900">판단 흐름도: 기질 → 시약 → 용매 → 주반응</h3>
+          <span class="text-[11px] text-slate-500">지금 고른 길이 진하게 표시돼요</span>
+        </div>
+        <svg id="rxnFlowSvg" viewBox="0 0 640 200" class="w-full h-auto chem-svg"></svg>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200"><strong class="text-teal-800">① 기질:</strong> 탄소 둘레가 붐빌수록(메틸 → 3차) 뒤쪽 공격(SN2)이 막히고, 대신 탄소양이온이 안정해져(3차·벤질릭) SN1/E1이 쉬워집니다.</div>
+          <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200"><strong class="text-sky-800">② 시약:</strong> 염기성은 H⁺를 뺏는 힘(제거), 친핵성은 탄소를 공격하는 힘(치환)입니다. CN⁻·RS⁻는 약염기지만 친핵성이 커서 SN2, tBuO⁻는 너무 커서 탄소에 못 가고 H만 떼어 E2.</div>
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200"><strong class="text-amber-800">③ 용매:</strong> 양성자성 용매(물·알코올)는 음이온을 수소결합으로 감싸 친핵성을 줄이고, 이탈기와 양이온은 안정화해 SN1/E1을 돕습니다. 비양성자성(DMSO, 아세톤)은 음이온을 “벌거벗겨” SN2를 빠르게 해요.</div>
+          <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200"><strong class="text-rose-800">④ 온도·이탈기:</strong> 제거는 분자 수가 늘어 엔트로피가 유리하므로 가열할수록 E가 늘어납니다. 이탈기는 짝염기가 약할수록 좋아요: I⁻ > Br⁻ > Cl⁻ ≫ F⁻, OH⁻는 그대로는 안 떨어집니다.</div>
+        </div>
       </div>
     </div>
   </div>

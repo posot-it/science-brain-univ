@@ -5,10 +5,12 @@
 //
 // 단원 모듈 모양 (고교 K-science와 같음):
 //   { id, code, title, defaults, animated?,
-//     meta: { subtitle, tags, presets[{label, values}], summary[3], quizzes[3]{q, options, answer, exp} },
+//     meta: { subtitle, tags, presets[{label, values}], summary[3], quizzes[3]{q, options, answer, exp},
+//             guide?: 그래프·식 읽는 법 (guide.js 참고) },
 //     controls(p) → HTML,  render(p, t) → { cond, svg, metrics[4] } }
 // ---------------------------------------------------------
 import { metricCards } from './ui.js';
+import { guideCard } from './guide.js';
 
 const TAB_ON = 'bg-teal-700 text-white border-teal-700 shadow-sm';
 const TAB_OFF = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
@@ -27,6 +29,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
   const quiz = {};
   let active = modules[0].id;
   let predictOn = predict;
+  let pinsOn = true;
   let raf = null;
 
   root.innerHTML = `
@@ -55,6 +58,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
         </div>
       </div>
     </section>
+    <div data-role="guide" class="mt-4"></div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
       <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex items-center gap-2 text-sm font-bold text-slate-900 mb-3">
@@ -91,6 +95,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
     const out = mod.render(p, 0);
     $('cond').textContent = out.cond;
     $('stage').innerHTML = out.svg;
+    applyPins();
     $('metrics').innerHTML = metricCards(out.metrics);
     applyPredict();
     if (mod.animated) {
@@ -106,6 +111,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
           acc = 0;
           const o = mod.render(p, time);
           $('stage').innerHTML = o.svg;
+          applyPins();
           const vals = $('metrics').querySelectorAll('.metric-val');
           o.metrics.forEach((m, i) => { if (vals[i] && vals[i].textContent !== String(m.value)) vals[i].textContent = m.value; });
         }
@@ -155,8 +161,20 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
         <span class="font-mono-num text-[11px] font-bold border text-teal-700 bg-teal-50 border-teal-200 rounded px-1.5 py-0.5 mt-0.5 shrink-0">0${i + 1}</span>
         <span>${line}</span>
       </li>`).join('');
+    renderGuide();
     renderQuizzes();
     renderFrame(true);
+  }
+
+  function applyPins() {
+    root.querySelectorAll('[data-role="stage"] .guide-pin').forEach((g) => { g.style.display = pinsOn ? '' : 'none'; });
+  }
+
+  function renderGuide() {
+    const mod = MOD[active];
+    const g = mod.meta.guide;
+    $('guide').innerHTML = guideCard(g, { pins: !!(g && g.points && g.points.some((pt) => pt.n)), pinsOn });
+    $('guide').classList.toggle('hidden', !g);
   }
 
   function applyPredict() {
@@ -191,6 +209,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
       return;
     }
     if (t.dataset.tab) { show(t.dataset.tab); return; }
+    if (t.dataset.role === 'pins') { pinsOn = !pinsOn; renderGuide(); applyPins(); return; }
     if (t.dataset.preset !== undefined) {
       Object.assign(params[active], MOD[active].meta.presets[Number(t.dataset.preset)].values);
       renderFrame(true);

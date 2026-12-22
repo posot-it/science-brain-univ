@@ -13,3 +13,10 @@ import spin10c from './spin-10c.js';
 import hump10d from './hump-10d.js';
 
 export const LAB10_MODULES = [pourbaix10a, ellingham10b, spin10c, hump10d];
+
+// 「그래프·식 읽는 법」 카드
+import { MODULE_GUIDES } from '../data/guides.js';
+
+[...LAB9_MODULES, ...LAB10_MODULES].forEach((m) => {
+  if (!m.meta.guide && MODULE_GUIDES[m.id]) m.meta.guide = MODULE_GUIDES[m.id];
+});
