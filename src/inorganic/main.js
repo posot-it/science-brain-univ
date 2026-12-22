@@ -51,7 +51,7 @@ import {
 import { createSimRoom } from '../lab-kit/sim-room.js';
 import { mountGuide } from '../lab-kit/guide.js';
 import { LAB_GUIDES } from './data/guides.js';
-import { LAB9_MODULES, LAB10_MODULES, LAB11_MODULES } from './sims/index.js';
+import { LAB9_MODULES, LAB10_MODULES, LAB11_MODULES, LAB12_MODULES } from './sims/index.js';
 
 // HTML의 onclick 등 속성에서 부르는 함수는 전역(window)에 있어야 해서 따로 연결합니다.
 Object.assign(window, {
@@ -107,13 +107,14 @@ window.addEventListener('DOMContentLoaded', () => {
   const lab9 = mountLab9();
   const lab10 = mountLab10();
   const lab11 = mountLab11();
-  mountShell([lab9, lab10, lab11]);
+  const lab12 = mountLab12();
+  mountShell([lab9, lab10, lab11, lab12]);
 });
 
 /* ==========================================================================
    머리글 · 목차 · 이전/다음: 공통 틀(src/lab-shell)
 ========================================================================== */
-const LAB_ICON = { 1: 'symmetry', 2: 'orbital', 3: 'spectro', 4: 'complex', 5: 'orbital', 6: 'mechanism', 7: 'cycle', 8: 'solid', 9: 'ladder', 10: 'electro', 11: 'complex' };
+const LAB_ICON = { 1: 'symmetry', 2: 'orbital', 3: 'spectro', 4: 'complex', 5: 'orbital', 6: 'mechanism', 7: 'cycle', 8: 'solid', 9: 'ladder', 10: 'electro', 11: 'complex', 12: 'cycle' };
 const LAB_TAGS = {
   1: ['점군', '지표표', 'IR/Raman 선택률'],
   2: ['CFSE', '얀-텔러', '고스핀/저스핀'],
@@ -126,6 +127,7 @@ const LAB_TAGS = {
   9: ['보른-하버', '프로스트 도표', '반지름 비', '킬레이트 효과'],
   10: ['푸르베 도표', '엘링엄 도표', '스핀 교차', 'CFSE 이중 봉우리'],
   11: ['π-역결합 ν(CO)', '합토수·NO 전자 세기', '사중 결합', '역전된 리간드장'],
+  12: ['산화적 첨가/환원적 제거', 'β-수소 제거', 'TON · TOF', '스즈키 순환'],
 };
 function mountShell(rooms) {
   mountLabShell({
@@ -185,4 +187,15 @@ function mountLab11() {
   panel.className = 'lab-panel hidden';
   document.getElementById('lab-10').after(panel);
   return createSimRoom(panel, { modules: LAB11_MODULES });
+}
+
+/* ==========================================================================
+   제12실: 유기금속 기본 반응과 촉매 (반응 판별기 · Ar–X 산화적 첨가 · β-수소 제거 · TON/TOF)
+========================================================================== */
+function mountLab12() {
+  const panel = document.createElement('div');
+  panel.id = 'lab-12';
+  panel.className = 'lab-panel hidden';
+  document.getElementById('lab-11').after(panel);
+  return createSimRoom(panel, { modules: LAB12_MODULES });
 }

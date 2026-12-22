@@ -22,9 +22,17 @@ import inverted11d from './inverted-11d.js';
 
 export const LAB11_MODULES = [backbond11a, count11b, mmbond11c, inverted11d];
 
+// 제12실 · 유기금속 기본 반응과 촉매 (반응 판별기 · Ar–X 산화적 첨가 · β-수소 제거 · TON/TOF)
+import steps12a from './steps-12a.js';
+import oxadd12b from './oxadd-12b.js';
+import betah12c from './betah-12c.js';
+import turnover12d from './turnover-12d.js';
+
+export const LAB12_MODULES = [steps12a, oxadd12b, betah12c, turnover12d];
+
 // 「그래프·식 읽는 법」 카드
 import { MODULE_GUIDES } from '../data/guides.js';
 
-[...LAB9_MODULES, ...LAB10_MODULES, ...LAB11_MODULES].forEach((m) => {
+[...LAB9_MODULES, ...LAB10_MODULES, ...LAB11_MODULES, ...LAB12_MODULES].forEach((m) => {
   if (!m.meta.guide && MODULE_GUIDES[m.id]) m.meta.guide = MODULE_GUIDES[m.id];
 });
