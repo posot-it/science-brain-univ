@@ -13,6 +13,8 @@ import { createSimRoom } from '../lab-kit/sim-room.js';
 import { mountGuide } from '../lab-kit/guide.js';
 import { LAB_GUIDES } from './data/guides.js';
 import { LAB9_MODULES, LAB10_MODULES, LAB11_MODULES } from './sims/index.js';
+import { mountRecap } from '../lab-kit/recap.js';
+import { RECAPS } from './data/recaps.js';
 import { updateNewman, setDihedral } from './labs/newman.js';
 import { updateChair, triggerRingFlip, setChairDir } from './labs/chair.js';
 import {
@@ -139,6 +141,11 @@ Object.assign(window, {
 mountLabViews();
 // 1~8실 아래에 「그래프·식 읽는 법」 카드를 붙입니다.
 Object.entries(LAB_GUIDES).forEach(([n, g]) => mountGuide(document.getElementById(`lab-${n}`), g));
+// 모든 실험실 머리글 바로 아래에 「기억 되살리기」 카드를 붙입니다.
+Object.entries(RECAPS).forEach(([n, r]) => {
+  const sec = document.getElementById(`lab-${n}`);
+  if (sec) mountRecap(sec, r, sec.children[1] || null);
+});
 
 // 머리글 · 목차 · 이전/다음은 공통 틀(src/lab-shell)이 맡습니다.
 const GROUPS = {

@@ -51,6 +51,8 @@ import {
 import { createSimRoom } from '../lab-kit/sim-room.js';
 import { mountGuide } from '../lab-kit/guide.js';
 import { LAB_GUIDES } from './data/guides.js';
+import { mountRecap } from '../lab-kit/recap.js';
+import { RECAPS } from './data/recaps.js';
 import { LAB9_MODULES, LAB10_MODULES, LAB11_MODULES, LAB12_MODULES } from './sims/index.js';
 
 // HTML의 onclick 등 속성에서 부르는 함수는 전역(window)에 있어야 해서 따로 연결합니다.
@@ -104,6 +106,8 @@ window.addEventListener('DOMContentLoaded', () => {
   initLab5Buttons();
   // 1~8실 아래에 「그래프·식 읽는 법」 카드를 붙입니다.
   Object.entries(LAB_GUIDES).forEach(([n, g]) => mountGuide(document.getElementById(`lab-${n}`), g));
+  // 1~8실 맨 위에 「기억 되살리기」 카드 (9실부터는 mountRoom이 붙입니다)
+  for (let n = 1; n <= 8; n++) mountRecap(document.getElementById(`lab-${n}`), RECAPS[n]);
   const lab9 = mountLab9();
   const lab10 = mountLab10();
   const lab11 = mountLab11();
@@ -160,42 +164,40 @@ function mountShell(rooms) {
    제9실: 공통 실험 키트로 실험 4개(보른-하버 · 프로스트 · 반지름 비 · 킬레이트)
 ========================================================================== */
 function mountLab9() {
-  const panel = document.createElement('div');
-  panel.id = 'lab-9';
-  panel.className = 'lab-panel hidden';
-  document.getElementById('lab-8').after(panel);
-  return createSimRoom(panel, { modules: LAB9_MODULES });
+  return mountRoom(9, LAB9_MODULES);
 }
 
 /* ==========================================================================
    제10실: 공통 실험 키트로 실험 4개(푸르베 · 엘링엄 · 스핀 교차 · 이중 봉우리)
 ========================================================================== */
 function mountLab10() {
-  const panel = document.createElement('div');
-  panel.id = 'lab-10';
-  panel.className = 'lab-panel hidden';
-  document.getElementById('lab-9').after(panel);
-  return createSimRoom(panel, { modules: LAB10_MODULES });
+  return mountRoom(10, LAB10_MODULES);
 }
 
 /* ==========================================================================
    제11실: 리간드와 전자 세기 심화 (π-역결합 · 합토수/NO · M–M 결합 · 역전된 리간드장)
 ========================================================================== */
 function mountLab11() {
-  const panel = document.createElement('div');
-  panel.id = 'lab-11';
-  panel.className = 'lab-panel hidden';
-  document.getElementById('lab-10').after(panel);
-  return createSimRoom(panel, { modules: LAB11_MODULES });
+  return mountRoom(11, LAB11_MODULES);
 }
 
 /* ==========================================================================
    제12실: 유기금속 기본 반응과 촉매 (반응 판별기 · Ar–X 산화적 첨가 · β-수소 제거 · TON/TOF)
 ========================================================================== */
 function mountLab12() {
+  return mountRoom(12, LAB12_MODULES);
+}
+
+/* ==========================================================================
+   9실부터: 패널 = 「기억 되살리기」 카드 + 공통 실험 키트 방
+========================================================================== */
+function mountRoom(n, modules) {
   const panel = document.createElement('div');
-  panel.id = 'lab-12';
+  panel.id = `lab-${n}`;
   panel.className = 'lab-panel hidden';
-  document.getElementById('lab-11').after(panel);
-  return createSimRoom(panel, { modules: LAB12_MODULES });
+  document.getElementById(`lab-${n - 1}`).after(panel);
+  const room = document.createElement('div');
+  panel.appendChild(room);
+  mountRecap(panel, RECAPS[n]);
+  return createSimRoom(room, { modules });
 }
