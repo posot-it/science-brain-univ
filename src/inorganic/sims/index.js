@@ -5,3 +5,11 @@ import radius9c from './radius-9c.js';
 import chelate9d from './chelate-9d.js';
 
 export const LAB9_MODULES = [bornHaber9a, frost9b, radius9c, chelate9d];
+
+// 제10실 · 전기화학·제련·자성·결정장 열역학
+import pourbaix10a from './pourbaix-10a.js';
+import ellingham10b from './ellingham-10b.js';
+import spin10c from './spin-10c.js';
+import hump10d from './hump-10d.js';
+
+export const LAB10_MODULES = [pourbaix10a, ellingham10b, spin10c, hump10d];

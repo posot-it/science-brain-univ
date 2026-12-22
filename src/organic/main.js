@@ -10,7 +10,7 @@ import { LAB_DIRECTORY } from './data/lobby.js';
 import { mountLabShell } from '../lab-shell/shell.js';
 import { ICONS, LOGO, HERO_FLASK } from '../lab-shell/icons.js';
 import { createSimRoom } from '../lab-kit/sim-room.js';
-import { LAB9_MODULES } from './sims/index.js';
+import { LAB9_MODULES, LAB10_MODULES } from './sims/index.js';
 import { updateNewman, setDihedral } from './labs/newman.js';
 import { updateChair, triggerRingFlip, setChairDir } from './labs/chair.js';
 import {
@@ -143,7 +143,7 @@ const GROUPS = {
   orbital: { label: '오비탈·산염기·방향족', color: 'amber', icon: ICONS.orbital },
   energy: { label: '반응 에너지·정량', color: 'rose', icon: ICONS.kinetics },
 };
-const LAB_GROUP = { 1: 'stereo', 2: 'stereo', 3: 'synth', 4: 'synth', 5: 'synth', 6: 'orbital', 7: 'orbital', 8: 'orbital', 9: 'energy' };
+const LAB_GROUP = { 1: 'stereo', 2: 'stereo', 3: 'synth', 4: 'synth', 5: 'synth', 6: 'orbital', 7: 'orbital', 8: 'orbital', 9: 'energy', 10: 'energy' };
 mountLabShell({
   key: 'sbu_organic',
   brand: { name: '유기화학 실험실', badge: 'Science Brain', sub: '입체화학 · 메커니즘 · 분광학 · 역합성 · FMO · 산-염기 · 방향족성', logo: LOGO },
@@ -193,4 +193,7 @@ window.onload = function () {
   // 제9실: 공통 실험 키트로 실험 4개를 띄웁니다.
   const lab9 = createSimRoom(document.getElementById('lab9Room'), { modules: LAB9_MODULES });
   onPredictChange((on) => lab9.setPredict(on));
+  // 제10실
+  const lab10 = createSimRoom(document.getElementById('lab10Room'), { modules: LAB10_MODULES });
+  onPredictChange((on) => lab10.setPredict(on));
 };
