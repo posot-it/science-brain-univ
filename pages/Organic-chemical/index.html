@@ -10,6 +10,7 @@
   <meta property="og:title" content="유기화학 전공 실험실" />
   <meta property="og:description" content="뉴먼 투영식·의자 반전 입체화학, SN1/SN2/E1/E2 경쟁 메커니즘, 작용기 합성 로드맵 및 IR·¹H NMR 판독, 방향족성·TLC 분리 설계" />
   <meta property="og:url" content="https://science-brain-univ.vercel.app/Organic-chemical/" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,93 +19,11 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
 
   <!-- ======================================================================= -->
-  <!-- VIEW 1: 실험실 로비 (Table of Contents & Conceptual Map)                -->
-  <!-- ======================================================================= -->
-  <div id="lobbyView" class="flex-1 flex flex-col">
-    <!-- 상단 에디토리얼 헤더 -->
-    <header class="bg-white border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="space-y-2 max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">
-              <span class="w-2 h-2 rounded-full bg-teal-700"></span>
-              Organic Chemistry Interactive Studio · 9 Core Labs
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-              유기화학 전공 실험실
-            </h1>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              교과서 평면 그림과 글로만 보던 입체형태, 반응 메커니즘, 분광학, 프론티어 오비탈(FMO), 산-염기 ARIO 원리, 방향족성과 TLC 분리, 반응 에너지와 구조-반응성(하멧·호변이성·공액)을
-              변수를 직접 조작하며 눈으로 검증하는 전공 학습 시뮬레이터입니다.
-            </p>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 space-y-1.5 min-w-[230px]">
-            <div class="font-bold text-slate-900">📌 실험실 표준 학습 동선</div>
-            <div>1단계: 대상 분자 · 조건 선택</div>
-            <div>2단계: 슬라이더 · 반응 변수 조작</div>
-            <div>3단계: 예측 모드 해제 후 원리 검증</div>
-          </div>
-          <a href="../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
-          ← 전공 통합 허브
-        </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- 8대 실험실 목차 그리드 -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-      <div class="flex items-center justify-between mb-5">
-        <h2 class="text-base font-extrabold text-slate-900">실험실 목차 (원하는 주제를 선택해 입장하세요)</h2>
-        <span class="text-xs font-mono text-slate-500">총 9개 집중 실험실</span>
-      </div>
-
-      <div id="lobbyCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- JS에서 9개 실험실 카드를 렌더링 -->
-      </div>
-    </main>
-  </div>
-
-  <!-- ======================================================================= -->
   <!-- VIEW 2: 집중 실험실 작업 공간 (Focused Lab Workspace)                   -->
   <!-- ======================================================================= -->
-  <div id="workspaceView" class="hidden flex-1 flex flex-col">
-    <!-- 상단 내비게이션 바 -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <button onclick="backToLobby()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
-            ← 실험실 목차
-          </button>
-          <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
-          <div>
-            <div id="wsLabCode" class="text-[11px] font-mono font-bold text-teal-700 uppercase">LAB 01</div>
-            <h1 id="wsLabTitle" class="text-sm sm:text-base font-extrabold text-slate-900">입체화학 &amp; 형태 이성질체 랩</h1>
-          </div>
-        </div>
-
-        <!-- 빠른 실험실 전환 필 + 스스로 예측 모드 토글 -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="hidden xl:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200" id="quickLabSwitcher">
-            <button data-lab="1" onclick="enterLab(1)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제1실</button>
-            <button data-lab="2" onclick="enterLab(2)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제2실</button>
-            <button data-lab="3" onclick="enterLab(3)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제3실</button>
-            <button data-lab="4" onclick="enterLab(4)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제4실</button>
-            <button data-lab="5" onclick="enterLab(5)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제5실</button>
-            <button data-lab="6" onclick="enterLab(6)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제6실</button>
-            <button data-lab="7" onclick="enterLab(7)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제7실</button>
-            <button data-lab="8" onclick="enterLab(8)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제8실</button>
-            <button data-lab="9" onclick="enterLab(9)" class="qlab-btn px-2.5 py-1 rounded-lg text-xs font-bold">제9실</button>
-          </div>
-
-          <button onclick="toggleGlobalPredictMode()" id="globalPredictBtn" class="px-3.5 py-2 rounded-xl border border-teal-700/30 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition">
-            🙈 수치·정답 가리기 (스스로 예측)
-          </button>
-        </div>
-      </div>
-    </header>
-
+  <div id="workspaceView" class="flex-1 flex flex-col">
     <!-- 메인 실험실 컨테이너 -->
-    <main id="labMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <main id="labMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
       <!-- 공통 3단계 학습 가이드 배너 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-xs">
         <div class="flex items-start gap-2.5">
@@ -134,10 +53,6 @@
     </main>
   </div>
 
-  <!-- 푸터 -->
-  <footer class="border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-500">
-    유기화학 전공 실험실 · Organic Chemistry Interactive Simulation Studio
-  </footer>
 
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT 시뮬레이션 엔진                                              -->

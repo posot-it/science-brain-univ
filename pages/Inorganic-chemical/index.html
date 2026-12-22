@@ -10,114 +10,22 @@
   <meta property="og:title" content="무기화학 전공 실험실" />
   <meta property="og:description" content="분자 대칭·점군 판별, 결정장·리간드장(CFT/LFT), MO s-p 섞임, Pt(II) 트랜스 효과 및 유기금속 촉매 순환" />
   <meta property="og:url" content="https://science-brain-univ.vercel.app/Inorganic-chemical/" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 상단 고정 헤더 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button onclick="goLobby()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center font-bold text-[11px] tracking-tight shadow-sm shrink-0">
-            Inorg
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate group-hover:text-teal-700 transition">
-                무기화학 전공 실험실
-              </h1>
-              <span class="hidden sm:inline-block text-[11px] font-mono-num px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 font-semibold">
-                9 LABS
-              </span>
-            </div>
-            <p class="text-[11px] text-slate-500 hidden sm:block">
-              대칭·군론 · 결정장/리간드장 · 배위입체·18전자 · 분자오비탈 · 반응메커니즘 · 유기금속촉매 · 고체격자/띠이론 · 열화학/산화환원
-            </p>
-          </div>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- 예측 모드(수치·정답 가리기) 토글 -->
-        <label class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer select-none transition">
-          <input id="predictToggle" type="checkbox" onchange="togglePredictMode(this.checked)" class="w-4 h-4 rounded accent-teal-700 cursor-pointer" />
-          <span class="text-xs font-semibold text-slate-700">수치·정답 가리기</span>
-        </label>
-
-        <button id="lobbyNavBtn" onclick="goLobby()" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
-          ← 실험실 로비 (9실)
-        </button>
-        <a href="../index.html" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
-          ← 전공 통합 허브
-        </a>
-      </div>
-    </div>
-  </header>
 
   <!-- 메인 컨테이너 -->
-  <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-6">
 
-    <!-- ==================== VIEW 1: 실험실 로비 (9개 실험실 카탈로그) ==================== -->
-    <section id="lobbyView" class="space-y-6">
-      <div class="card-hairline p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div class="space-y-2 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold">
-            <span>Miessler 《Inorganic Chemistry》 기반 가상 실험실</span>
-            <span class="text-teal-400">|</span>
-            <span>총 9개 핵심 실험실 가동 중</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            입체 구조, 오비탈 상호작용, 촉매 순환과 고체 띠 이론을 직접 조작하며 검증하세요
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            각 실험실은 <strong class="text-slate-800">① 대상 선택 → ② 변수 조작 → ③ 원리 확인</strong>의 3단계 동선으로 설계되었습니다. 상단 우측의 <strong class="text-teal-700">「수치·정답 가리기」</strong> 스위치를 켜면 계산 수치와 판정 결과를 가린 채 먼저 추론해 볼 수 있습니다.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button onclick="filterLobby('all')" data-filter="all" class="lobby-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white transition">
-            전체 9실
-          </button>
-          <button onclick="filterLobby('structure')" data-filter="structure" class="lobby-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            대칭·오비탈·고체 (1·5·8실)
-          </button>
-          <button onclick="filterLobby('coordination')" data-filter="coordination" class="lobby-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            착물·스펙트럼·촉매 (2·3·4·6·7실)
-          </button>
-          <button onclick="filterLobby('thermo')" data-filter="thermo" class="lobby-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-            열화학·산화환원 (9실)
-          </button>
-        </div>
-      </div>
-
-      <!-- 8대 실험실 카드 그리드 -->
-      <div id="lobbyGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-        <!-- JS로 9개 실험실 카드 렌더링 -->
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: 집중 실험실 워크스페이스 ==================== -->
-    <section id="workspaceView" class="hidden space-y-5">
-
-      <!-- 상단 9개 실험실 빠른 전환 탭 바 -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-        <button onclick="goLobby()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 shrink-0">
-          홈
-        </button>
-        <div id="quickLabTabs" class="flex items-center gap-1.5">
-          <!-- JS로 제1실~제9실 탭 생성 -->
-        </div>
-      </div>
+    <!-- 목차(허브)와 머리글은 공통 틀 src/lab-shell 이 그립니다. -->
+    <section id="workspaceView" class="space-y-5">
 
       <!-- 공통 3단계 학습 안내 배너 -->
-      <div class="card-hairline px-5 py-3.5 bg-teal-50/60 border-teal-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span id="labBadge" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white text-xs font-bold font-mono-num shrink-0">제1실</span>
-          <h2 id="labHeaderTitle" class="text-base sm:text-lg font-bold text-slate-900">분자 대칭과 점군 판별</h2>
-        </div>
+      <div class="card-hairline px-5 py-3.5 bg-teal-50/60 border-teal-200/80 flex flex-col md:flex-row md:items-center gap-3">
         <div class="flex flex-wrap items-center gap-2 text-xs text-slate-700">
           <span class="px-2.5 py-1 rounded-lg bg-white border border-teal-200 font-medium">
             <strong class="text-teal-700">① 대상 선택</strong> <span id="step1Text">분자/착물 고르기</span>
@@ -920,12 +828,6 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>무기화학 전공 실험실 · Inorganic Chemistry Interactive Lab (제1실 ~ 제9실)</span>
-      <span>대칭성 · 결정장/리간드장 · 배위입체 · 분자오비탈 · 반응메커니즘 · 유기금속촉매 · 고체격자/띠이론</span>
-    </div>
-  </footer>
 
   <script type="module" src="/src/inorganic/main.js"></script>
 </body>
