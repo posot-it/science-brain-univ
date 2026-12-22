@@ -3,7 +3,7 @@
 대학 화학 전공(물리·분석·유기·무기·생화학) 실험실을 모은 웹 사이트입니다.
 페이지마다 폴더와 `index.html`이 있는 Vite 멀티 페이지 프로젝트입니다.
 
-`K-science/` 폴더(고등 과학 포털과 화학 실험실)는 따로 배포되는 별도 Vite 프로젝트입니다. 실행 방법은 [K-science/README.md](K-science/README.md)를 보세요.
+고등 과학 실험실(K-science)은 별도 저장소 `science-brain-high`로 옮겼습니다.
 
 ## 실행
 
@@ -31,7 +31,6 @@ npm run lint
 ```
 pages/                                 사이트 루트: index.html, <페이지 폴더>/index.html (마크업 뼈대)
 src/                                   페이지별 코드 (HTML에서는 /src/... 로 불러옴)
-K-science/                             따로 배포되는 고등 과학 Vite 프로젝트
 vite.config.js                         모든 페이지를 함께 빌드하는 설정 (root = pages, 결과는 dist/)
 postcss.config.js, eslint.config.js
 src/<페이지>/
@@ -51,4 +50,3 @@ src/<페이지>/
 
 빌드가 필요하므로 GitHub Pages에서 폴더를 그대로 여는 방식은 더 이상 동작하지 않습니다.
 Vercel 프로젝트 `peak-of-mountain-lab`(Root Directory 비움)이 이 프로젝트를 https://peak-of-mountain.vercel.app 에 배포합니다.
-`K-science/` 폴더는 Vercel 프로젝트 `peak-of-science-k-science`(Root Directory `K-science`)가 따로 배포합니다.
