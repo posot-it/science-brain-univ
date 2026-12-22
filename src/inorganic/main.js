@@ -7,6 +7,7 @@ import {
   initLab1Buttons,
   renderLab1,
   triggerSymOp,
+  resetSymView,
   setLab1SubTab,
   resetFlowQuiz,
   selectSymMol,
@@ -56,6 +57,7 @@ import { LAB9_MODULES, LAB10_MODULES } from './sims/index.js';
 Object.assign(window, {
   renderLab1,
   triggerSymOp,
+  resetSymView,
   setLab1SubTab,
   resetFlowQuiz,
   selectCftOrbital,

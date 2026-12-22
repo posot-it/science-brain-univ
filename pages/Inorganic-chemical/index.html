@@ -50,10 +50,6 @@
                 <h3 class="text-sm font-bold text-slate-900">분자 입체 구조 & 대칭 조작 시각화</h3>
                 <p class="text-xs text-slate-500">마우스로 드래그하여 360° 회전하거나 하단 대칭 조작 버튼으로 원자 치환을 확인하세요.</p>
               </div>
-              <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
-                <input id="symGhostToggle" type="checkbox" checked onchange="renderLab1()" class="accent-teal-700" />
-                <span>원래 위치 잔상 비교</span>
-              </label>
               <div class="flex items-center gap-3">
                 <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
                   <input id="symOverlayToggle" type="checkbox" checked onchange="renderLab1()" class="accent-teal-700" />
@@ -78,6 +74,7 @@
                 <button onclick="triggerSymOp('invert')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700">반전 (i)</button>
                 <button onclick="triggerSymOp('improper')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-700 text-white hover:bg-violet-800">반사회전 (Sₙ)</button>
               </div>
+              <button onclick="resetSymView()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">↺ 원래 위치로</button>
               <span id="symOpStatus" class="text-xs font-mono-num text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200">
                 현재 상태: 기준 배치 (E)
               </span>
@@ -97,6 +94,7 @@
                   <button onclick="setLab1SubTab('table')" id="lab1TabTable" class="px-2 py-1 rounded-lg text-xs font-semibold btn-teal">③ 지표표</button>
                   <button onclick="setLab1SubTab('groups')" id="lab1TabGroups" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">점군 총정리표</button>
                   <button onclick="setLab1SubTab('quiz')" id="lab1TabQuiz" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">판별 퀴즈</button>
+                  <button onclick="setLab1SubTab('reduce')" id="lab1TabReduce" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">가약→기약</button>
                 </div>
                 <span id="symPointGroupBadge" class="predict-target px-2.5 py-0.5 rounded-lg bg-teal-700 text-white font-mono-num font-bold text-sm">C₂ᵥ</span>
               </div>
@@ -107,12 +105,15 @@
                 <div id="symStepsBox" class="space-y-1 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed"></div>
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
-                    <span>주요 기약표현 지표표 & 분광 선택률</span>
+                    <span>전체 지표표 & 분광 선택률 (IR · R = 라만)</span>
                     <span id="symIrRamanNote" class="text-teal-700 font-semibold"></span>
                   </div>
                   <div id="symCharTableWrap" class="overflow-x-auto rounded-xl border border-slate-200 bg-white"></div>
                 </div>
               </div>
+
+              <!-- 1-D: 가약 표현 → 기약 표현 연습 (labs/reduction.js가 채움) -->
+              <div id="lab1ReducePanel" class="hidden"></div>
 
               <!-- 1-B: 단계별 점군 판별 플로우차트 퀴즈 -->
               <div id="lab1QuizPanel" class="hidden space-y-3">

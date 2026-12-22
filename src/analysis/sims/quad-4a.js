@@ -108,13 +108,21 @@ export default {
     for (let i = 0; i <= 60; i++) { const q = TIP_Q + ((0.908 - TIP_Q) * i) / 60; up.push([gx(q), gy(Math.max(0, upper(q)))]); }
     const region = `<polygon points="${[...lo, ...up, [gx(0.908), gy(0)]].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="1.5"/>`;
     // 이온 점: 표적 m/z가 창 가운데 오도록 V를 맞춘 상태
+    // 이온 점은 꼭짓점 근처에 몰리므로, 번호는 표적 이온만 붙이고 나머지는 오른쪽 아래 목록으로 정리합니다.
+    const ionList = [];
     const ions = c.peaks.map(([m]) => {
       const q = (qMid * target) / m;
-      if (q > 1) return '';
       const a = lam * q;
       const inside = win && q >= win[0] && q <= win[1];
-      return `<circle cx="${gx(q)}" cy="${gy(a)}" r="${m === target ? 5.5 : 4}" fill="${inside ? '#DC2626' : '#fff'}" stroke="#DC2626" stroke-width="1.6"/>${text(gx(q), gy(a) - 8, m, { size: 8.5, anchor: 'middle', color: '#B91C1C', weight: 700 })}`;
+      ionList.push({ m, q, inside, gone: q > 0.908 || a > upper(q) || a < lower(q) });
+      if (q > 1) return '';
+      return `<circle cx="${gx(q)}" cy="${gy(a)}" r="${m === target ? 5.5 : 3.6}" fill="${inside ? '#DC2626' : '#fff'}" stroke="#DC2626" stroke-width="1.5"/>`;
     }).join('');
+    const tq = (qMid * target) / target;
+    const ionTag = `<line x1="${gx(tq) + 6}" y1="${gy(lam * tq) + 4}" x2="${gx(0.84)}" y2="${gy(0.215)}" stroke="#B91C1C" stroke-width="1"/>${text(gx(0.84) + 3, gy(0.215) + 3, `m/z ${target} 통과`, { size: 9, color: '#B91C1C', weight: 700 })}`;
+    const others = ionList.filter((o) => o.m !== target).sort((x, y) => y.m - x.m);
+    // 아래 경계 밑 빈 곳(이온이 없는 자리)에 나머지 이온 목록
+    const ionLegend = others.map((o, i) => text(gx(0.42), gy(0.07) + i * 12, `m/z ${o.m} · q ${o.q.toFixed(2)} · ${o.inside ? '통과' : '튕겨 나감'}`, { size: 8.5, color: o.inside ? '#B91C1C' : '#64748B', weight: 600 })).join('');
     // 꼭짓점 확대 그림
     const IX = 70, IY = 48, IW = 120, IH = 82;
     const iq = (q) => IX + ((q - 0.62) / 0.18) * IW, ia = (a) => IY + IH - ((a - 0.17) / 0.08) * IH;
@@ -147,7 +155,23 @@ export default {
     const sMax = Math.max(...raw.map((q) => q[1]));
     raw.forEach(([m, v]) => spec.push([sx(m), sy((v / sMax) * 100)]));
     const ideal = c.peaks.map(([mm, rel]) => `<line x1="${sx(mm)}" y1="${sy(0)}" x2="${sx(mm)}" y2="${sy(rel)}" stroke="#CBD5E1" stroke-width="2"/>`).join('');
-    const labels = c.peaks.filter((q) => q[2]).map(([mm, rel, name], i) => text(sx(mm) + (i === 1 ? 14 : 0), sy(rel) - 6 - (i % 2) * 12, name, { size: 8.5, anchor: 'middle', color: '#334155', weight: 700 })).join('');
+    // 봉우리 이름표: 봉우리 선·다른 이름표·게이지와 겹치지 않는 자리를 차례로 찾습니다.
+    const textW = (str) => [...str].reduce((w, ch) => w + (ch.charCodeAt(0) >= 0xAC00 && ch.charCodeAt(0) <= 0xD7A3 ? 8.6 : 5.3), 0);
+    const boxes = [[X1 + 4, Y0 - 2, X1 + 96, Y0 + 28]]; // 검출 이온 수 게이지
+    c.peaks.forEach(([mm, rel]) => boxes.push([sx(mm) - 2, sy((rel / 100) * 100) - 1, sx(mm) + 2, sy(0)]));
+    const hit = (b) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    let mLabel = null;
+    const labels = c.peaks.filter((q) => q[2]).sort((x, y) => y[1] - x[1]).map(([mm, rel, name]) => {
+      const w = textW(name), x = sx(mm), top = sy(rel);
+      const tries = [];
+      for (let k = 0; k < 6; k++) tries.push([x - w / 2, top - 8 - k * 12]);
+      for (let k = 0; k < 6; k++) [5, 14, 24].forEach((g) => tries.push([x + g, top + 10 + k * 12], [x - g - w, top + 10 + k * 12]));
+      let pick = tries.find(([lx, ly]) => ly - 9 > Y0 - 14 && lx > X1 && lx + w < X1 + W1 + 14 && !hit([lx, ly - 9, lx + w, ly + 2]));
+      if (!pick) pick = tries[0];
+      boxes.push([pick[0], pick[1] - 9, pick[0] + w, pick[1] + 2]);
+      if (mm === c.M) mLabel = { x: pick[0], y: pick[1] };
+      return text(pick[0], pick[1], name, { size: 8.5, color: '#334155', weight: 700 });
+    }).join('');
     let t2 = '';
     for (let m = Math.ceil(mMin / 20) * 20; m <= mMax; m += 20) t2 += text(sx(m), Y0 + H + 14, m, { size: 9.5, anchor: 'middle', opacity: 0.7 });
     for (let r = 0; r <= 100; r += 50) t2 += text(X1 - 6, sy(r) + 3, r, { size: 9.5, anchor: 'end', opacity: 0.7 });
@@ -159,7 +183,7 @@ export default {
       ${region}
       <line x1="${gx(0)}" y1="${gy(0)}" x2="${gx(1)}" y2="${gy(lam)}" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4 3"/>
       ${win ? `<line x1="${gx(win[0])}" y1="${gy(lam * win[0])}" x2="${gx(win[1])}" y2="${gy(lam * win[1])}" stroke="#DC2626" stroke-width="4"/>` : ''}
-      ${ions}
+      ${ions}${ionTag}${ionLegend}
       ${axes(X0, Y0, W, H, 'q', 'a')}${t1}
       ${inset}
       ${pin(iq(TIP_Q), ia(TIP_A), 1, { dx: 0, dy: -14 })}
@@ -172,7 +196,7 @@ export default {
       ${axes(X1, Y0, W1, H, 'm/z', '상대 세기 (%)')}${t2}
       ${text(X1 + 8, Y0 + 12, '검출 이온 수', { size: 9, weight: 700, opacity: 0.7 })}
       <rect x="${X1 + 8}" y="${Y0 + 18}" width="80" height="7" rx="3" fill="#E2E8F0"/><rect x="${X1 + 8}" y="${Y0 + 18}" width="${(80 * trans).toFixed(1)}" height="7" rx="3" fill="${trans > 0.3 ? '#0F766E' : '#E11D48'}"/>
-      ${Mpk ? pin(sx(c.M), sy(Mpk[1]), 3, { dx: 22, dy: -30 }) : ''}
+      ${mLabel ? pin(mLabel.x - 11, mLabel.y - 3, 3) : Mpk ? pin(sx(c.M), sy(Mpk[1]), 3, { dx: 16, dy: -16 }) : ''}
     `, 300);
 
     return {

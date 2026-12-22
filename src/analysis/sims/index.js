@@ -16,3 +16,10 @@ import quench5d from './quench-5d.js';
 const ANALYSIS_MODULES = [titration1a, stdadd1b, edta1c, uvvis2a, ftir2b, hplc3a, gc3b, quad4a, cv4b, calib5a, ttest5b, extract5c, quench5d];
 
 export { ANALYSIS_MODULES };
+
+// 장비 구조와 작동 원리 카드
+import { INSTRUMENTS } from './instruments.js';
+
+ANALYSIS_MODULES.forEach((m) => {
+  if (!m.meta.instrument && INSTRUMENTS[m.id]) m.meta.instrument = INSTRUMENTS[m.id];
+});

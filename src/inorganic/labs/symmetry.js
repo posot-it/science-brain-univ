@@ -1,5 +1,6 @@
 import { SYM_MOLECULES } from '../data/symmetry.js';
 import { currentLabId } from '../lobby.js';
+import { syncReduction, initReduction } from './reduction.js';
 
 /* ==========================================================================
    제1실: 분자 대칭과 점군 · 지표표 · 플로우차트 (Ch. 4)
@@ -11,12 +12,14 @@ function setLab1SubTab(tab) {
   document.getElementById('lab1TablePanel').classList.toggle('hidden', tab !== 'table');
   document.getElementById('lab1GroupsPanel').classList.toggle('hidden', tab !== 'groups');
   document.getElementById('lab1QuizPanel').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('lab1ReducePanel').classList.toggle('hidden', tab !== 'reduce');
 
   const activeCls = 'px-2 py-1 rounded-lg text-xs font-semibold btn-teal';
   const normalCls = 'px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
   document.getElementById('lab1TabTable').className = tab === 'table' ? activeCls : normalCls;
   document.getElementById('lab1TabGroups').className = tab === 'groups' ? activeCls : normalCls;
   document.getElementById('lab1TabQuiz').className = tab === 'quiz' ? activeCls : normalCls;
+  document.getElementById('lab1TabReduce').className = tab === 'reduce' ? activeCls : normalCls;
 
   if (tab === 'quiz') resetFlowQuiz();
 }
@@ -28,6 +31,8 @@ function initLab1Buttons() {
           ${m.name}
         </button>
       `).join('');
+
+  initReduction();
 
   const svg = document.getElementById('symSvg');
   let dragging = false, lastX = 0, lastY = 0;
@@ -67,6 +72,13 @@ function triggerSymOp(op) {
   renderLab1();
 }
 
+// 돌리거나 조작한 분자를 처음 보던 방향 · 기준 배치로 되돌립니다.
+function resetSymView() {
+  symState.rotY = 0.25;
+  symState.rotX = 0.18;
+  triggerSymOp('identity');
+}
+
 function project3D(x, y, z, rx, ry) {
   const cosY = Math.cos(ry), sinY = Math.sin(ry);
   let x1 = x * cosY - z * sinY;
@@ -87,13 +99,8 @@ function renderLab1() {
   document.getElementById('symStepsBox').innerHTML = mol.steps.map(s => `<div>${s}</div>`).join('');
   document.getElementById('symIrRamanNote').textContent = mol.irRaman;
 
-  const ths = mol.charHeaders.map(h => `<th class="px-2 py-1.5 bg-slate-100 text-slate-700 font-mono-num font-bold text-[10px] border-b border-slate-200">${h}</th>`).join('');
-  const trs = mol.charRows.map(row => `
-        <tr class="border-b border-slate-100 last:border-0">
-          ${row.map((cell, ci) => `<td class="px-2 py-1 text-[10px] font-mono-num ${ci === 0 ? 'font-bold text-teal-800 bg-teal-50/40' : 'text-slate-700'}">${cell}</td>`).join('')}
-        </tr>
-      `).join('');
-  document.getElementById('symCharTableWrap').innerHTML = `<table class="w-full text-left border-collapse"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+  // 전체 지표표와 가약→기약 연습 (분자가 바뀔 때만 새로 그림)
+  syncReduction(mol.id, mol.pg);
 
   const showGhost = document.getElementById('symGhostToggle').checked;
   const showOverlay = document.getElementById('symOverlayToggle') ? document.getElementById('symOverlayToggle').checked : true;
@@ -336,6 +343,7 @@ export {
   resetFlowQuiz,
   initLab1Buttons,
   triggerSymOp,
+  resetSymView,
   setLab1SubTab,
   selectSymMol,
   answerFlowQuiz,

@@ -6,11 +6,13 @@
 // 단원 모듈 모양 (고교 K-science와 같음):
 //   { id, code, title, defaults, animated?,
 //     meta: { subtitle, tags, presets[{label, values}], summary[3], quizzes[3]{q, options, answer, exp},
-//             guide?: 그래프·식 읽는 법 (guide.js 참고) },
+//             guide?: 그래프·식 읽는 법 (guide.js 참고),
+//             instrument?: 장비 구조와 작동 원리 (instrument.js 참고) },
 //     controls(p) → HTML,  render(p, t) → { cond, svg, metrics[4] } }
 // ---------------------------------------------------------
 import { metricCards } from './ui.js';
 import { guideCard } from './guide.js';
+import { instrumentCard, applyPartFocus } from './instrument.js';
 
 const TAB_ON = 'bg-teal-700 text-white border-teal-700 shadow-sm';
 const TAB_OFF = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
@@ -30,6 +32,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
   let active = modules[0].id;
   let predictOn = predict;
   let pinsOn = true;
+  const instSel = {};
   let raf = null;
 
   root.innerHTML = `
@@ -58,6 +61,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
         </div>
       </div>
     </section>
+    <div data-role="instrument" class="mt-4"></div>
     <div data-role="guide" class="mt-4"></div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
       <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
@@ -91,6 +95,7 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
     const mod = MOD[active];
     const p = params[active];
     if (withControls) $('controls').innerHTML = mod.controls(p);
+    renderInstrument();
     stopAnim();
     const out = mod.render(p, 0);
     $('cond').textContent = out.cond;
@@ -170,6 +175,15 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
     root.querySelectorAll('[data-role="stage"] .guide-pin').forEach((g) => { g.style.display = pinsOn ? '' : 'none'; });
   }
 
+  function renderInstrument() {
+    const inst = MOD[active].meta.instrument;
+    $('instrument').classList.toggle('hidden', !inst);
+    if (!inst) { $('instrument').innerHTML = ''; return; }
+    const sel = instSel[active] || inst.parts[0].id;
+    $('instrument').innerHTML = instrumentCard(inst, params[active], sel);
+    applyPartFocus($('instrument'), sel);
+  }
+
   function renderGuide() {
     const mod = MOD[active];
     const g = mod.meta.guide;
@@ -202,6 +216,8 @@ export function createSimRoom(root, { modules, tabs = modules.length > 1, predic
 
   // ---------- 이벤트 (한 곳에서 받기) ----------
   root.addEventListener('click', (e) => {
+    const part = e.target.closest('[data-part]');
+    if (part && root.contains(part)) { instSel[active] = part.dataset.part; renderInstrument(); return; }
     const t = e.target.closest('button, .metric-val');
     if (!t || !root.contains(t)) return;
     if (t.classList.contains('metric-val')) {
