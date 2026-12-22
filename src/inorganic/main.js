@@ -48,6 +48,8 @@ import {
   updateLab8Band,
 } from './labs/solidState.js';
 import { createSimRoom } from '../lab-kit/sim-room.js';
+import { mountGuide } from '../lab-kit/guide.js';
+import { LAB_GUIDES } from './data/guides.js';
 import { LAB9_MODULES, LAB10_MODULES } from './sims/index.js';
 
 // HTML의 onclick 등 속성에서 부르는 함수는 전역(window)에 있어야 해서 따로 연결합니다.
@@ -98,6 +100,8 @@ window.addEventListener('DOMContentLoaded', () => {
   initLab2Drag();
   initLab4Drag();
   initLab5Buttons();
+  // 1~8실 아래에 「그래프·식 읽는 법」 카드를 붙입니다.
+  Object.entries(LAB_GUIDES).forEach(([n, g]) => mountGuide(document.getElementById(`lab-${n}`), g));
   const lab9 = mountLab9();
   const lab10 = mountLab10();
   mountShell([lab9, lab10]);

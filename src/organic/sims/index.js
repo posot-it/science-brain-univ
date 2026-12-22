@@ -13,3 +13,10 @@ import kie10c from './kie-10c.js';
 import polymer10d from './polymer-10d.js';
 
 export const LAB10_MODULES = [sn10a, radical10b, kie10c, polymer10d];
+
+// 「그래프·식 읽는 법」 카드
+import { MODULE_GUIDES } from '../data/guides.js';
+
+[...LAB9_MODULES, ...LAB10_MODULES].forEach((m) => {
+  if (!m.meta.guide && MODULE_GUIDES[m.id]) m.meta.guide = MODULE_GUIDES[m.id];
+});
